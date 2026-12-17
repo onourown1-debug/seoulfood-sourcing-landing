@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onourown1-debug.github.io/seoulfood-sourcing-landing/sitemap.xml
