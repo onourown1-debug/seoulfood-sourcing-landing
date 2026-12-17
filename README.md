@@ -7,11 +7,19 @@
 - **미리보기**: `preview-desktop.png` (1280×900), `preview-mobile.png` (390×844, DPR 2) — 실제 Chromium 렌더 캡처
 - **검수일**: 2026-12-18
 
+## 배포 상태 — 라이브 (2026-12-18)
+
+- **주소**: https://onourown1-debug.github.io/seoulfood-sourcing-landing/
+- **저장소**: `onourown1-debug/seoulfood-sourcing-landing` (Public), `main` 브랜치 / 루트, GitHub Pages 상태 `built`
+- **올라간 파일**: `index.html`, `.nojekyll`, `sample-supplier-report.pdf`, `preview-desktop.png`, `preview-mobile.png`, `robots.txt`, `sitemap.xml`, `README.md`
+- 배포 직후 확인: 페이지 렌더 정상, 외부 리소스 요청 0건, 내부 앵커 링크 깨짐 0건, 폼 필수값 검증·메일 본문 생성 정상, 샘플 PDF 링크 200.
+- `index.html`의 `canonical`, `og:url`, `og:image`, `twitter:image`는 위 배포 주소로 채워 두었습니다. 주소를 바꾸면 이 5곳도 같이 바꿉니다.
+
 ## 페이지 구성
 
 | 순서 | 섹션 | 내용 |
 | --- | --- | --- |
-| 1 | 히어로 | 핵심 카피 + 무료 진단 CTA + 보고서 비교표 예시 카드(형식 예시 명시) |
+| 1 | 히어로 | 핵심 카피 + 무료 진단 CTA + 샘플 보고서 PDF 링크 + 보고서 비교표 예시 카드(형식 예시 명시) |
 | 2 | 요약 띠 | 업체 5곳 / 48~72시간 / PDF+엑셀 / 99,000원 |
 | 3 | 핵심 가치 3가지 | 재고·선투자 부담 없는 5곳 비교, 식품 제조·유통 실무 기준 검증, 48~72시간 전달 |
 | 4 | 보고서 포함 항목 | 7개 체크리스트 + 비교표 항목 9종(단가·MOQ·납기·인증·원산지·거래조건·연락처·평가점수·확인방법) |
@@ -28,24 +36,13 @@
 - 입력값은 페이지 밖으로 전송·저장되지 않습니다. 폼에는 아무 데이터도 남지 않습니다.
 - 모바일(≤600px)에서는 히어로를 지나면 하단 고정 CTA가 나타나고, 문의 섹션에 도달하면 사라집니다.
 
-## 배포 준비 (아직 배포하지 않음)
+## 샘플 보고서 연결 (완료)
 
-`seoulfood-margin-calculator` 와 같은 방식(공개 저장소 + `main` / 루트)으로 연결할 수 있습니다.
+`sourcing-agency/sample-report/공급업체_5곳_비교조사_샘플보고서.pdf` 를 웹용 파일명 `sample-supplier-report.pdf` 로 복사해 올리고, 히어로 버튼 아래에 링크를 걸었습니다.
 
-1. github.com/new 에서 빈 공개 저장소(예: `seoulfood-sourcing-landing`)를 만든다.
-2. `sourcing-agency/deploy.sh` 의 `REPO` 값을 그 저장소 이름으로 맞추고 실행한다.
-   - 스크립트가 원격을 붙이고 push 한 뒤 Pages(main / root)를 켜고 빌드 상태를 확인합니다.
-3. 배포 주소가 나오면 `index.html` 의 `og:url`·`canonical`(현재 미기재)과 `robots.txt`·`sitemap.xml` 을 그 주소로 채운다.
-
-## 샘플 보고서 연결 (선택, 아직 안 함)
-
-`sourcing-agency/sample-report/공급업체_5곳_비교조사_샘플보고서.pdf` 가 완성되면 두 가지만 하면 “샘플 보고서 보기” 버튼이 생깁니다.
-
-1. 그 PDF를 `sourcing-agency/landing/공급업체_5곳_비교조사_샘플보고서.pdf` 로 복사
-2. `index.html` 의 히어로 버튼 두 개 아래에 한 줄 추가:
-   `<p class="micro"><a href="공급업체_5곳_비교조사_샘플보고서.pdf" target="_blank" rel="noopener">샘플 보고서 PDF 보기 (가상 의뢰 건)</a></p>`
-
-샘플은 가상 의뢰 건으로 만들어진 것이므로 “실제 거래 사례”처럼 쓰지 말고 샘플임을 밝혀야 합니다.
+- 링크 문구: `샘플 보고서 PDF 보기 (가상 의뢰 건) →` (`.hero .sample-link`)
+- 저장소의 파일명을 ASCII로 둔 이유: 한글 파일명은 URL 인코딩 상태에 따라 링크가 깨질 수 있어서.
+- 샘플은 가상 의뢰 건으로 만들어진 것이므로 “실제 거래 사례”처럼 쓰지 말고 샘플임을 밝혀야 합니다(카드 안 “형식 예시”, PDF 워터마크 “SAMPLE”, 링크 문구 “가상 의뢰 건”).
 
 ## 수정할 때 손볼 것
 
@@ -53,3 +50,13 @@
 - 연락처: `MAIL` 상수, `mailto:`/`tel:` 링크 4곳, 푸터
 - 색: `:root` 의 `--ink`(네이비), `--amber`(강조), `--teal`(포인트)
 - 실적·후기·인증 문구는 넣지 않았습니다. 없는 실적을 표시하지 않기 위해 일부러 비워 둔 자리이니, 실제 자료가 생기면 추가하세요.
+
+## 다시 배포할 때
+
+`index.html` 등을 고친 뒤 저장소 `main` 에 push 하면 Pages가 자동으로 다시 빌드합니다(1분 내).
+
+```bash
+cd deploy/seoulfood-sourcing-landing   # 저장소 클론
+# 고친 파일 복사 후
+git add -A && git commit -m "문구 수정" && git push
+```
