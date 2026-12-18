@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>무료 툴 허브 | 리뷰 답글 · 실수령 마진 · 유통기한 · 급식 원가</title>
+<meta name="description" content="소상공인과 식품 제조·급식 담당자를 위한 무료 계산·생성 도구 4종을 한곳에 모았습니다. 설치 없이 브라우저에서 바로 사용하세요.">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#17202b; --muted:#5b6774; --line:#e2e7ee;
+    --brand:#166b4d; --brand-dark:#0f5139; --brand-soft:#e7f3ed;
+    --accent:#c96a1b; --accent-soft:#fdf0e3; --radius:16px;
+    --shadow:0 2px 10px rgba(23,32,43,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:var(--brand)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+
+  header.hero{background:linear-gradient(135deg,#0f5139,#166b4d 55%,#1d8660);color:#fff;padding:56px 20px 44px;text-align:center}
+  header.hero .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;letter-spacing:.02em}
+  header.hero h1{margin:16px 0 10px;font-size:clamp(28px,5vw,42px);line-height:1.25}
+  header.hero p{margin:0 auto;max-width:640px;color:#dff0e7;font-size:16px}
+  header.hero .hero-cta{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-light{background:#fff;color:var(--brand-dark)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .btn-brand{background:var(--brand);color:#fff}
+  .btn-brand:hover{background:var(--brand-dark)}
+  .btn-outline{background:#fff;color:var(--brand);border-color:var(--brand)}
+  .btn[aria-disabled="true"]{background:#eef1f5;color:#8a95a3;border-color:var(--line);cursor:not-allowed;pointer-events:none}
+
+  nav.quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 6px}
+  nav.quick a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+  nav.quick a:hover{border-color:var(--brand);color:var(--brand)}
+
+  section{margin-top:44px}
+  section>h2{font-size:24px;margin:0 0 6px}
+  section>.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search{margin-left:auto;flex:1 1 200px;max-width:320px}
+  .search input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:var(--card)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card .badge{align-self:flex-start;font-size:12px;font-weight:800;border-radius:6px;padding:3px 9px;background:var(--brand-soft);color:var(--brand-dark)}
+  .card .badge.soon{background:var(--accent-soft);color:var(--accent)}
+  .card .badge.paid{background:#eef0fb;color:#3d4a9e}
+  .card h3{margin:12px 0 6px;font-size:19px;line-height:1.35}
+  .card .who{font-size:13px;color:var(--muted);margin:0 0 8px}
+  .card p.desc{margin:0 0 12px;font-size:14.5px;color:#333f4d}
+  .card ul{margin:0 0 16px;padding-left:18px;font-size:14px;color:#333f4d}
+  .card ul li{margin:3px 0}
+  .card .io{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 16px}
+  .card .io b{color:var(--brand-dark)}
+  .card .price{font-size:20px;font-weight:800;margin:0 0 12px}
+  .card .price small{font-size:13px;color:var(--muted);font-weight:600}
+  .card .actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .card .actions .btn{flex:1;text-align:center;padding:11px 10px;font-size:14.5px}
+  .copy-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--muted)}
+  .copy-btn:hover{border-color:var(--brand);color:var(--brand)}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px 0}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .step .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px}
+  .step h3{margin:0 0 6px;font-size:16.5px}
+  .step p{margin:0;font-size:14.5px;color:#333f4d}
+
+  .store{background:linear-gradient(135deg,#123524,#166b4d);color:#fff;border-radius:20px;padding:32px 28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .store .txt{flex:1 1 320px}
+  .store h2{margin:0 0 8px;font-size:23px}
+  .store p{margin:0;color:#dff0e7;font-size:15px}
+  .store .url{margin-top:10px;font-size:13.5px;color:#bfe3d2;word-break:break-all}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  details summary{font-weight:700;cursor:pointer}
+  details p{margin:10px 0 0;color:#333f4d;font-size:14.5px}
+
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:13.5px}
+  footer p{margin:6px 0}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;border-radius:10px;padding:11px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:560px){.search{margin-left:0;max-width:none}.store{padding:26px 20px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">설치 없이 · 브라우저에서 바로 사용</span>
+  <h1>무료 툴 허브</h1>
+  <p>리뷰 답글부터 실수령 마진, 유통기한, 급식 원가까지.<br>
+     매장과 식품 현장에서 자주 쓰는 계산·생성 도구 4종을 한곳에 모았습니다.</p>
+  <div class="hero-cta">
+    <a class="btn btn-light" href="#free-tools">무료 툴 4종 보기</a>
+    <a class="btn btn-ghost" href="#demos">자동견적 데모 6종</a>
+    <a class="btn btn-ghost" href="#paid">유료 상품 보기</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="quick" aria-label="바로가기">
+    <a href="#free-tools">무료 툴</a>
+    <a href="#demos">자동견적 데모</a>
+    <a href="#how">사용 방법</a>
+    <a href="#paid">유료 상품</a>
+    <a href="#store">스마트스토어</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="../">구매처 발굴 랜딩</a>
+  </nav>
+
+  <section id="free-tools">
+    <h2>무료 툴 4종</h2>
+    <p class="sub">필요한 도구를 골라 바로 열어 쓰세요. 입력값은 각 도구 안에서만 계산되며, 결과는 입력한 값을 기준으로 한 참고용입니다.</p>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="분류 필터"></div>
+      <label class="search">
+        <span class="sr-only" style="position:absolute;left:-9999px">도구 검색</span>
+        <input type="search" id="search" placeholder="도구 이름·키워드 검색" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid" id="freeGrid"></div>
+  </section>
+
+  <section id="demos">
+    <h2>B2B 자동견적 데모 6종</h2>
+    <p class="sub">업종별 자동견적 페이지의 화면과 계산 흐름을 확인하는 포트폴리오 데모입니다. 표시 단가는 예시이며 실제 견적은 거래 조건 확인 후 확정됩니다.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="badge">데모 · 예시 단가</span>
+        <h3>서울식품 B2B 자동견적</h3>
+        <p class="desc">건어물 품목·규격·수량·배송 지역을 고르면 예상 견적이 바로 계산됩니다.</p>
+        <div class="actions"><a class="btn btn-brand" href="quote-demo-seoulfood.html">데모 열기</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">데모 · 예시 단가</span>
+        <h3>포장박스 도매 자동견적</h3>
+        <p class="desc">택배박스·냉장 박스·완충재의 규격과 수량별 예상 견적을 확인합니다.</p>
+        <div class="actions"><a class="btn btn-brand" href="quote-demo-box.html">데모 열기</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">데모 · 예시 단가</span>
+        <h3>식자재 납품 자동견적</h3>
+        <p class="desc">식자재 품목·수량·규격·배송 지역을 반영해 예상 견적을 계산합니다.</p>
+        <div class="actions"><a class="btn btn-brand" href="quote-demo-food.html">데모 열기</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">데모 · 예시 단가</span>
+        <h3>반찬·OEM 납품 자동견적</h3>
+        <p class="desc">월 납품량·납품 횟수·포장 방식·OEM 라벨 조건을 넣어 월 예상 견적을 계산합니다.</p>
+        <div class="actions"><a class="btn btn-brand" href="quote-demo-oem.html">데모 열기</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">데모 · 예시 단가</span>
+        <h3>인쇄·라벨 수량할인 자동견적</h3>
+        <p class="desc">인쇄 종류·사이즈·후가공·수량·납기를 고르면 수량할인이 반영된 견적을 보여 줍니다.</p>
+        <div class="actions"><a class="btn btn-brand" href="quote-demo-print.html">데모 열기</a></div>
+      </article>
+      <article class="card">
+        <span class="badge">데모 · 예시 단가</span>
+        <h3>학원 수강료·교재 조합 자동견적</h3>
+        <p class="desc">학년·과정·과목 수·교재·등록 기간을 조합해 수강료 예상 견적을 계산합니다.</p>
+        <div class="actions"><a class="btn btn-brand" href="quote-demo-academy.html">데모 열기</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>이렇게 쓰세요</h2>
+    <p class="sub">복잡한 가입 절차 없이, 세 단계면 됩니다.</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>도구 고르기</h3><p>위 목록에서 지금 필요한 도구를 선택합니다. 분류 버튼이나 검색으로 빠르게 찾을 수 있습니다.</p></div>
+      <div class="step"><span class="num">2</span><h3>값 입력하기</h3><p>판매가·수수료율·제조일·인원처럼 평소 아는 값을 넣습니다. 실제 정산·거래 조건의 수치를 넣을수록 결과가 현실에 가까워집니다.</p></div>
+      <div class="step"><span class="num">3</span><h3>결과 확인·활용</h3><p>계산 결과와 초안을 확인한 뒤, 상황에 맞게 다듬어 사용하세요. 게시·발주·가격 결정 전에는 한 번 더 직접 점검하는 것을 권합니다.</p></div>
+    </div>
+  </section>
+
+  <section id="paid">
+    <h2>더 깊게 계산하고 싶다면 — 유료 상품</h2>
+    <p class="sub">무료 툴로 감을 잡았다면, 반복 업무를 줄여 주는 계산기와 템플릿팩을 살펴보세요. 상품 상세와 구매는 리틀리 페이지에서 확인할 수 있습니다.</p>
+    <div class="grid" id="paidGrid"></div>
+  </section>
+
+  <section id="store">
+    <div class="store">
+      <div class="txt">
+        <h2>서울식품 스마트스토어</h2>
+        <p>식품 원료·반찬 재료가 필요하다면 스마트스토어에서 상품과 가격을 확인해 보세요. 재고와 배송 조건은 스토어 페이지의 최신 안내를 기준으로 합니다.</p>
+        <p class="url" id="storeUrl"></p>
+      </div>
+      <a class="btn btn-light" id="storeBtn" target="_blank" rel="noopener noreferrer">스마트스토어 열기</a>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>자주 묻는 질문</h2>
+    <p class="sub"></p>
+    <details>
+      <summary>무료 툴은 정말 0원인가요?</summary>
+      <p>네. 무료 툴 4종은 모두 이 페이지에서 로그인·결제 없이 바로 열어 쓸 수 있습니다. 리뷰 답글 생성기와 실수령 마진 체크기는 리틀리에 0원 상품으로도 공개되어 있습니다.</p>
+    </details>
+    <details>
+      <summary>자동견적 데모는 실제 견적서인가요?</summary>
+      <p>아닙니다. B2B 자동견적 데모 6종은 화면과 계산 흐름을 보여 주는 포트폴리오용 예시입니다. 표시 단가는 예시이며 실제 단가·납기·배송 조건은 상담 후 확정됩니다.</p>
+    </details>
+    <details>
+      <summary>입력한 값이 외부로 전송되나요?</summary>
+      <p>각 도구는 브라우저 안에서 계산하는 방식으로 만들어졌습니다. 다만 브라우저·기기 환경에 따라 동작이 달라질 수 있으니, 민감한 정보는 넣지 않는 것을 권합니다.</p>
+    </details>
+    <details>
+      <summary>계산 결과를 그대로 믿어도 되나요?</summary>
+      <p>결과는 입력값 기준의 참고용입니다. 수수료율은 플랫폼·요금제·카테고리마다 다르고, 원가와 유통기한은 거래 조건과 보관 환경에 따라 달라집니다. 실제 정산 내역과 거래 조건을 확인한 뒤 결정하세요.</p>
+    </details>
+    <details>
+      <summary>유료 상품은 어디서 사나요?</summary>
+      <p>위 유료 상품 카드의 버튼을 누르면 리틀리 페이지로 이동합니다. 상품별 상세와 가격은 해당 페이지의 최신 안내를 확인해 주세요.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><strong>안내</strong> · 이 페이지의 도구와 계산 결과는 업무 참고용입니다. 매출·이익·성과를 약속하는 내용이 아니며, 실제 결과는 입력값과 거래·운영 조건에 따라 달라질 수 있습니다.</p>
+    <p>가격·수수료·재고 등 변동 가능한 정보는 각 상품·스토어 페이지의 최신 안내를 기준으로 확인해 주세요.</p>
+    <p>문의: <a href="mailto:onourown1@gmail.com">onourown1@gmail.com</a></p>
+    <p><a href="../">← 원료·부자재 구매처 발굴 대행 랜딩 페이지로</a></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   링크 설정 — 공개 링크가 생기면 아래 값만 채우면 됩니다.
+   빈 문자열("")이면 카드에 "링크 준비 중"으로 표시됩니다.
+   ============================================================ */
+const LINKS = {
+  reviewReply:  "2026-12-18-05-review-reply-generator.html",   // 리뷰 답글 생성기 (hub/ 같은 폴더)
+  marginCheck:  "2026-12-18-14-margin-checker.html",            // 실수령 마진 체크기 (hub/ 같은 폴더)
+  expiryCheck:  "expiry-checker.html",                          // 유통기한 체크기
+  mealCost:     "meal-cost-calculator.html",                    // 급식 원가 계산기
+  littlyMain:   "https://litt.ly/onourown1_",                   // 리틀리 메인 (유료 상품)
+  smartStore:   "https://smartstore.naver.com/sfood2314"       // 서울식품 스마트스토어
+};
+
+/* 유료 상품 개별 링크 자리 — 비워 두면 리틀리 메인으로 연결됩니다. */
+const PAID_LINKS = {
+  mfgCost: "", production: "", academyPack: "",
+  salonPack: "", cafePack: "", equipment: ""
+};
+
+const FREE_TOOLS = [
+  {
+    id: "reviewReply", category: "매장 운영", badge: "무료 · 0원",
+    title: "리뷰 답글 생성기",
+    who: "카페·음식점·미용실·네일샵·필라테스·학원 등 매장 운영자",
+    desc: "리뷰를 읽고 매번 답글을 고민하지 않도록, 업종과 상황·말투를 고르면 바로 복사해 쓸 수 있는 답글 초안 6개를 만들어 줍니다.",
+    points: ["별점·리뷰 유형(칭찬, 불만, 실수 지적 등) 선택", "친근하게 / 정중하게 / 짧고 담백하게 등 말투 4종", "리뷰에서 언급된 내용을 넣어 더 자연스럽게"],
+    input: "업종 · 별점 · 리뷰 유형 · 말투",
+    output: "복사해 쓸 수 있는 답글 초안 6개"
+  },
+  {
+    id: "marginCheck", category: "원가·마진", badge: "무료 · 0원",
+    title: "실수령 마진 체크기",
+    who: "배달앱·스마트스토어로 판매하는 사장님",
+    desc: "주문 1건에서 실제로 얼마가 남는지 빠르게 계산합니다. 판매가에서 원가와 각종 수수료·비용을 빼고 실수령액과 마진율을 보여 줍니다.",
+    points: ["플랫폼 수수료·결제 수수료율 직접 입력", "배달비 부담·포장비 등 건당 비용 반영", "가격을 바꿔 보며 마진 변화 비교"],
+    input: "판매가 · 원가 · 수수료율 · 배달·포장 비용",
+    output: "건당 실수령액 · 마진율"
+  },
+  {
+    id: "expiryCheck", category: "식품·제조", badge: "무료",
+    title: "유통기한 체크기",
+    who: "식품 제조·유통 담당자, 재고 관리 담당자",
+    desc: "제조일과 유통기한 일수를 넣으면 만료일과 남은 기간을 확인합니다. LOT 번호와 함께 적어 두면 출고·재고 점검에 활용하기 좋습니다.",
+    points: ["제조일 + 유통기한 일수 → 만료일 자동 계산", "기준일 대비 남은 일수 확인", "제품명·LOT 번호 함께 기록"],
+    input: "제품명 · LOT 번호 · 제조일 · 유통기한 일수",
+    output: "만료일 · 기준일 대비 남은 기간"
+  },
+  {
+    id: "mealCost", category: "식품·제조", badge: "무료",
+    title: "급식 원가 계산기",
+    who: "급식·반찬 업체, 단체 급식 담당자",
+    desc: "인원과 1인 재료비로 총 원가와 발주량을 계산합니다. 손실·여유율과 1인 제공량을 반영해 발주 단위 기준 수량까지 확인할 수 있습니다.",
+    points: ["인원 × 1인 재료비로 총 원가 산출", "손실·여유율(%) 반영", "1인 제공량(g)·발주 단위(kg/박스) 기준 발주량"],
+    input: "메뉴명 · 인원 · 1인 재료비 · 여유율 · 제공량",
+    output: "총 원가 · 1인당 원가 · 발주량"
+  }
+];
+
+const PAID_PRODUCTS = [
+  { id: "mfgCost",    title: "제조원가 계산기", price: "19,900원",
+    desc: "재료비·노무비·경비를 넣어 제품 1개당 제조원가를 계산하는 도구입니다. 가격을 정하기 전 원가 구조를 점검할 때 쓰기 좋습니다." },
+  { id: "production", title: "생산수익분석기", price: "39,900원",
+    desc: "생산량과 판매 조건을 바꿔 보며 수익 구조를 비교하는 분석 도구입니다. 어떤 조건에서 손익이 갈리는지 확인하는 데 활용하세요." },
+  { id: "academyPack", title: "학원 템플릿팩", price: "39,000원",
+    desc: "학원 운영에 쓰는 안내문·콘텐츠 템플릿 모음입니다. 매번 처음부터 쓰지 않고 골라 다듬어 쓸 수 있습니다." },
+  { id: "salonPack",  title: "미용실 템플릿팩", price: "39,000원",
+    desc: "미용실 안내·홍보 문구 템플릿 모음입니다. 예약 안내부터 시술 소개까지 상황에 맞게 골라 쓰세요." },
+  { id: "cafePack",   title: "카페 템플릿팩", price: "39,000원",
+    desc: "카페 메뉴 소개·공지·홍보 문구 템플릿 모음입니다. 시즌 메뉴와 이벤트 안내를 빠르게 준비할 수 있습니다." },
+  { id: "equipment",  title: "설비점검 관리", price: "29,900원",
+    desc: "설비 점검 일정을 기록하고 관리하는 도구입니다. 점검 누락을 줄이고 이력을 한곳에 모으는 데 활용하세요." }
+];
+
+/* ---------- 안전 출력 헬퍼 ---------- */
+function esc(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+/* https 링크만 허용 (그 외 값은 빈 문자열로 처리) */
+function safeUrl(url) {
+  const u = String(url == null ? "" : url).trim();
+  return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : "";
+}
+/* https 링크 또는 hub/ 안의 같은 폴더 HTML 상대 링크만 허용 */
+function safeHref(url) {
+  const u = String(url == null ? "" : url).trim();
+  if (safeUrl(u)) return u;
+  return /^[A-Za-z0-9][A-Za-z0-9._-]*\.html(?:#[A-Za-z0-9_-]+)?$/.test(u) ? u : "";
+}
+
+/* ---------- 무료 툴 렌더링 ---------- */
+const CATEGORIES = ["전체", "매장 운영", "원가·마진", "식품·제조"];
+let activeCategory = "전체";
+let keyword = "";
+
+function freeCard(tool) {
+  const url = safeHref(LINKS[tool.id]);
+  const badge = url
+    ? '<span class="badge">' + esc(tool.badge) + "</span>"
+    : '<span class="badge soon">링크 준비 중</span>';
+  const points = tool.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+  let absUrl = "";
+  if (url) { try { absUrl = new URL(url, location.href).href; } catch (e) { absUrl = url; } }
+  const action = url
+    ? '<a class="btn btn-brand" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">무료로 열기</a>' +
+      '<button type="button" class="copy-btn" data-copy="' + esc(absUrl) + '">링크 복사</button>'
+    : '<span class="btn" aria-disabled="true">공개 링크 준비 중</span>';
+  return '<article class="card">' + badge +
+    "<h3>" + esc(tool.title) + "</h3>" +
+    '<p class="who">' + esc(tool.who) + "</p>" +
+    '<p class="desc">' + esc(tool.desc) + "</p>" +
+    "<ul>" + points + "</ul>" +
+    '<p class="io"><b>입력</b> ' + esc(tool.input) + "<br><b>결과</b> " + esc(tool.output) + "</p>" +
+    '<div class="actions">' + action + "</div></article>";
+}
+
+function renderFree() {
+  const kw = keyword.trim().toLowerCase();
+  const list = FREE_TOOLS.filter(function (t) {
+    const inCat = activeCategory === "전체" || t.category === activeCategory;
+    const hay = (t.title + " " + t.who + " " + t.desc + " " + t.category).toLowerCase();
+    return inCat && (!kw || hay.indexOf(kw) !== -1);
+  });
+  document.getElementById("freeGrid").innerHTML = list.length
+    ? list.map(freeCard).join("")
+    : '<p class="empty">조건에 맞는 도구가 없습니다. 검색어를 바꿔 보세요.</p>';
+}
+
+function renderChips() {
+  document.getElementById("chips").innerHTML = CATEGORIES.map(function (c) {
+    return '<button type="button" class="chip" data-cat="' + esc(c) +
+      '" aria-pressed="' + (c === activeCategory ? "true" : "false") + '">' + esc(c) + "</button>";
+  }).join("");
+}
+
+/* ---------- 유료 상품 렌더링 ---------- */
+function renderPaid() {
+  const main = safeUrl(LINKS.littlyMain);
+  document.getElementById("paidGrid").innerHTML = PAID_PRODUCTS.map(function (p) {
+    const url = safeUrl(PAID_LINKS[p.id]) || main;
+    const action = url
+      ? '<a class="btn btn-outline" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">리틀리에서 보기</a>'
+      : '<span class="btn" aria-disabled="true">링크 준비 중</span>';
+    return '<article class="card"><span class="badge paid">유료 상품</span>' +
+      "<h3>" + esc(p.title) + "</h3>" +
+      '<p class="desc">' + esc(p.desc) + "</p>" +
+      '<p class="price">' + esc(p.price) + " <small>리틀리 안내 가격 기준</small></p>" +
+      '<div class="actions">' + action + "</div></article>";
+  }).join("");
+}
+
+/* ---------- 스마트스토어 연결 ---------- */
+function renderStore() {
+  const url = safeUrl(LINKS.smartStore);
+  const btn = document.getElementById("storeBtn");
+  document.getElementById("storeUrl").textContent = url;
+  if (url) { btn.href = url; }
+  else { btn.removeAttribute("href"); btn.setAttribute("aria-disabled", "true"); btn.textContent = "링크 준비 중"; }
+}
+
+/* ---------- 상호작용 ---------- */
+const toast = document.getElementById("toast");
+let toastTimer = null;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+}
+
+document.getElementById("chips").addEventListener("click", function (e) {
+  const btn = e.target.closest("[data-cat]");
+  if (!btn) return;
+  activeCategory = btn.getAttribute("data-cat");
+  renderChips();
+  renderFree();
+});
+document.getElementById("search").addEventListener("input", function (e) {
+  keyword = e.target.value;
+  renderFree();
+});
+document.getElementById("freeGrid").addEventListener("click", function (e) {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  const url = safeHref(btn.getAttribute("data-copy"));
+  if (!url) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(
+      function () { showToast("링크를 복사했습니다."); },
+      function () { showToast("복사에 실패했습니다. 주소를 직접 복사해 주세요."); }
+    );
+  } else {
+    showToast(url);
+  }
+});
+
+renderChips();
+renderFree();
+renderPaid();
+renderStore();
+</script>
+</body>
+</html>

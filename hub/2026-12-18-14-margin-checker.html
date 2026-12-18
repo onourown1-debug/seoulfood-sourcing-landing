@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>배달앱·스토어 실수령 마진 체크기</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0;background:#f6f7f9;color:#222}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  h1{font-size:22px;margin:8px 0 4px}
+  .sub{color:#666;font-size:14px;margin-bottom:20px}
+  .card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+  label:first-child{margin-top:0}
+  input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  button{width:100%;padding:14px;border:0;border-radius:12px;background:#1f4e79;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px}
+  .result{display:none}
+  .line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:15px}
+  .line.total{border-bottom:0;font-weight:800;font-size:17px}
+  .minus{color:#c0392b}
+  .note{font-size:13px;color:#888;line-height:1.6}
+  .warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:10px;padding:12px;font-size:14px;display:none;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>실수령 마진 체크기</h1>
+  <p class="sub">배달앱·스마트스토어 주문 1건에서 실제로 얼마가 남는지 빠르게 계산합니다. 입력값은 이 기기에서만 계산되며 외부로 전송되지 않습니다.</p>
+
+  <div class="card">
+    <label for="shop">가게 이름 (선택)</label>
+    <input id="shop" type="text" placeholder="예: 우리 가게">
+    <div class="row">
+      <div><label for="price">판매가 (원)</label><input id="price" type="number" inputmode="numeric" placeholder="예: 15000"></div>
+      <div><label for="cost">원가·재료비 (원)</label><input id="cost" type="number" inputmode="numeric" placeholder="예: 6000"></div>
+    </div>
+    <div class="row">
+      <div><label for="feeRate">플랫폼 수수료 (%)</label><input id="feeRate" type="number" inputmode="decimal" placeholder="예: 9.8"></div>
+      <div><label for="payRate">결제 수수료 (%)</label><input id="payRate" type="number" inputmode="decimal" placeholder="예: 3.0"></div>
+    </div>
+    <div class="row">
+      <div><label for="delivery">배달비 부담 (원)</label><input id="delivery" type="number" inputmode="numeric" placeholder="예: 3000"></div>
+      <div><label for="etc">포장·기타 비용 (원)</label><input id="etc" type="number" inputmode="numeric" placeholder="예: 500"></div>
+    </div>
+    <button id="calc" type="button">계산하기</button>
+    <div class="warn" id="warn"></div>
+  </div>
+
+  <div class="card result" id="result"></div>
+
+  <p class="note">※ 수수료율은 플랫폼·요금제·카테고리에 따라 다릅니다. 실제 정산 내역의 요율을 입력하세요. 이 도구는 대략적인 마진 확인용이며, 세금·인건비·임대료 등 고정비는 포함되지 않습니다. 매출이나 이익을 보장하지 않습니다.</p>
+</div>
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const num = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; };
+
+document.getElementById('calc').addEventListener('click', () => {
+  const shop = document.getElementById('shop').value.trim();
+  const price = num('price'), cost = num('cost');
+  const fee = price * num('feeRate') / 100;
+  const pay = price * num('payRate') / 100;
+  const delivery = num('delivery'), etc = num('etc');
+  const warn = document.getElementById('warn');
+  const result = document.getElementById('result');
+
+  if (price <= 0) {
+    warn.textContent = '판매가를 입력해 주세요.';
+    warn.style.display = 'block';
+    result.style.display = 'none';
+    return;
+  }
+  warn.style.display = 'none';
+
+  const received = price - fee - pay - delivery;
+  const profit = received - cost - etc;
+  const marginRate = profit / price * 100;
+
+  const title = shop ? esc(shop) + ' — 주문 1건 계산 결과' : '주문 1건 계산 결과';
+  result.innerHTML =
+    '<h2 style="font-size:17px;margin:0 0 8px">' + title + '</h2>' +
+    '<div class="line"><span>판매가</span><span>' + won(price) + '</span></div>' +
+    '<div class="line"><span>플랫폼 수수료</span><span class="minus">-' + won(fee) + '</span></div>' +
+    '<div class="line"><span>결제 수수료</span><span class="minus">-' + won(pay) + '</span></div>' +
+    '<div class="line"><span>배달비 부담</span><span class="minus">-' + won(delivery) + '</span></div>' +
+    '<div class="line"><span>실수령액 (정산 예상)</span><span>' + won(received) + '</span></div>' +
+    '<div class="line"><span>원가·재료비</span><span class="minus">-' + won(cost) + '</span></div>' +
+    '<div class="line"><span>포장·기타 비용</span><span class="minus">-' + won(etc) + '</span></div>' +
+    '<div class="line total"><span>건당 이익</span><span>' + won(profit) + ' (' + marginRate.toFixed(1) + '%)</span></div>' +
+    (profit < 0 ? '<div class="warn" style="display:block">건당 이익이 마이너스입니다. 판매가·수수료·배달비 부담을 다시 확인해 보세요.</div>' : '');
+  result.style.display = 'block';
+});
+</script>
+</body>
+</html>

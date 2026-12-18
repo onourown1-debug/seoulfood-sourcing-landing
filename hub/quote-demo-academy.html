@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학원 수강료·교재 조합 자동견적 데모</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;background:#f3f6f1;color:#22301f}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+header{background:#2f5d33;color:#fff;border-radius:18px;padding:26px 28px}header h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.92;line-height:1.6}
+.badge{display:inline-block;background:#fff;color:#2f5d33;font-weight:700;border-radius:999px;padding:4px 10px;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #dde7da;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.card h2{margin:0 0 16px;font-size:19px}label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbdcc9;border-radius:10px;font-size:15px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:13px;color:#6d7a6a;line-height:1.5}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.checks label{font-weight:500;margin:0;display:flex;gap:8px;align-items:center;background:#f7faf6;border:1px solid #e2ecdf;border-radius:10px;padding:10px}
+.checks input{width:auto}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;font-size:15px}
+.primary{background:#2f5d33;color:#fff;width:100%;margin-top:18px}.sub{background:#e7f0e5;color:#2f5d33}
+.actions{display:flex;gap:10px;margin-top:14px}.actions button{flex:1}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #edf2ec;text-align:left}td:last-child,th:last-child{text-align:right}
+.total{font-size:24px;font-weight:900;color:#2f5d33}
+.notice{background:#fff7e8;border:1px solid #f0d9a8;border-radius:12px;padding:14px;line-height:1.65;font-size:14px;margin-top:16px}
+.quote{white-space:pre-wrap;background:#f8fbf7;border:1px solid #dde7da;border-radius:12px;padding:14px;line-height:1.7;font-size:14px;min-height:120px}
+@media print{button,.no-print{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">DEMO · 오프라인 단일 파일</span>
+<h1>학원 수강료·교재 조합 자동견적</h1>
+<p>과정·과목 수·수업 횟수·교재를 조합하면 예시 수강료를 바로 계산합니다.<br>입력 내용은 이 브라우저 안에서만 계산되며 외부로 전송되지 않습니다.</p>
+</header>
+
+<div class="grid">
+<section class="card no-print">
+<h2>1. 수강 조건 입력</h2>
+<label for="academy">학원명</label>
+<input id="academy" placeholder="예: ○○영수학원" maxlength="60">
+<div class="row">
+<div><label for="student">학생 이름 (선택)</label><input id="student" placeholder="예: 홍길동" maxlength="30"></div>
+<div><label for="grade">학년</label>
+<select id="grade"><option>초등 저학년</option><option selected>초등 고학년</option><option>중학생</option><option>고등학생</option></select></div>
+</div>
+
+<label for="course">과정 (월 기본 수강료 예시)</label>
+<select id="course">
+<option value="180000">정규반 — 월 180,000원부터</option>
+<option value="240000" selected>심화반 — 월 240,000원부터</option>
+<option value="320000">소수정예반 — 월 320,000원부터</option>
+<option value="150000">온라인 병행반 — 월 150,000원부터</option>
+</select>
+
+<div class="row">
+<div><label for="subjects">과목 수</label>
+<select id="subjects"><option value="1">1과목</option><option value="2" selected>2과목 (+35% 예시)</option><option value="3">3과목 (+60% 예시)</option><option value="4">4과목 이상 (+80% 예시)</option></select></div>
+<div><label for="perWeek">주 수업 횟수</label>
+<select id="perWeek"><option value="0.8">주 2회 (×0.8 예시)</option><option value="1" selected>주 3회 (×1.0)</option><option value="1.25">주 5회 (×1.25 예시)</option></select></div>
+</div>
+<label for="subjectNames">수강 과목 (선택)</label>
+<input id="subjectNames" placeholder="예: 수학, 영어" maxlength="60">
+
+<label>교재·추가 항목 (예시 금액)</label>
+<div class="checks">
+<label><input type="checkbox" id="book" checked> 교재비 월 25,000원</label>
+<label><input type="checkbox" id="workbook"> 문제집·프린트 월 15,000원</label>
+<label><input type="checkbox" id="test"> 모의고사·첨삭 월 30,000원</label>
+<label><input type="checkbox" id="online"> 온라인 복습 월 20,000원</label>
+</div>
+
+<div class="row">
+<div><label for="months">등록 기간</label>
+<select id="months"><option value="1">1개월</option><option value="3" selected>3개월 (수강료 5% 할인 예시)</option><option value="6">6개월 (수강료 10% 할인 예시)</option><option value="12">12개월 (수강료 15% 할인 예시)</option></select></div>
+<div><label for="sibling">형제·자매 등록</label>
+<select id="sibling"><option value="0">해당 없음</option><option value="0.1">2명 등록 (수강료 10% 할인 예시)</option><option value="0.15">3명 이상 (수강료 15% 할인 예시)</option></select></div>
+</div>
+
+<label for="memo">상담 메모 (선택)</label>
+<textarea id="memo" rows="3" maxlength="300" placeholder="예: 레벨 테스트 후 반 배정을 상담하고 싶습니다."></textarea>
+<button class="primary" type="button" onclick="calc()">견적 계산하기</button>
+</section>
+
+<section class="card">
+<h2>2. 예상 수강료 결과</h2>
+<div id="result"><p class="hint">왼쪽 조건을 입력하고 [견적 계산하기]를 눌러주세요.</p></div>
+<div class="actions no-print">
+<button class="sub" type="button" onclick="copyQuote()">견적 문구 복사</button>
+<button class="sub" type="button" onclick="window.print()">인쇄 / PDF 저장</button>
+</div>
+<h2 style="margin-top:22px">상담 문의용 문구</h2>
+<div class="quote" id="quoteText">계산 후 이곳에 복사할 문구가 만들어집니다.</div>
+<div class="notice"><strong>안내:</strong> 표시 수강료·교재비·할인율은 데모용 예시입니다. 실제 수강료는 학원에 게시된 수강료와 반 편성, 교재 구성에 따라 상담 후 확정됩니다. 최종 금액과 등록 가능 여부는 상담 과정에서 다시 안내드립니다.</div>
+</section>
+</div>
+</div>
+
+<script>
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function won(n){return Math.round(n).toLocaleString("ko-KR")+"원";}
+function val(id){return document.getElementById(id).value.trim();}
+function selText(id){var el=document.getElementById(id);return el.options[el.selectedIndex].text;}
+var lastQuote="";
+
+function calc(){
+  var academy=val("academy")||"학원명 미입력";
+  var student=val("student"), grade=val("grade"), subjectNames=val("subjectNames"), memo=val("memo");
+  var base=Number(val("course"));
+  var subjCount=Number(val("subjects"));
+  var subjRate={1:1,2:1.35,3:1.6,4:1.8}[subjCount]||1;
+  var weekRate=Number(val("perWeek"));
+  var months=Number(val("months"));
+  var monthRate=months>=12?0.15:months>=6?0.10:months>=3?0.05:0;
+  var siblingRate=Number(val("sibling"));
+
+  var tuitionMonthly=base*subjRate*weekRate;
+  var extras=[];
+  if(document.getElementById("book").checked)extras.push(["교재비",25000]);
+  if(document.getElementById("workbook").checked)extras.push(["문제집·프린트",15000]);
+  if(document.getElementById("test").checked)extras.push(["모의고사·첨삭",30000]);
+  if(document.getElementById("online").checked)extras.push(["온라인 복습",20000]);
+  var extrasMonthly=extras.reduce(function(s,e){return s+e[1];},0);
+
+  var tuitionTotal=tuitionMonthly*months;
+  var monthDiscount=tuitionTotal*monthRate;
+  var siblingDiscount=(tuitionTotal-monthDiscount)*siblingRate;
+  var extrasTotal=extrasMonthly*months;
+  var total=tuitionTotal-monthDiscount-siblingDiscount+extrasTotal;
+  var monthlyAvg=total/months;
+
+  var html='<p><strong>'+esc(academy)+'</strong>'+(student?' · '+esc(student)+' 학생':'')+' · '+esc(grade)+'</p>';
+  html+='<p>'+esc(selText("course"))+'<br><span class="hint">'+esc(selText("subjects"))+(subjectNames?' ('+esc(subjectNames)+')':'')+' / '+esc(selText("perWeek"))+' / '+esc(selText("months"))+'</span></p>';
+  html+='<table><tr><th>항목</th><th>금액</th></tr>';
+  html+='<tr><td>수강료 (월 약 '+won(tuitionMonthly)+' × '+months+'개월)</td><td>'+won(tuitionTotal)+'</td></tr>';
+  if(monthDiscount>0)html+='<tr><td>기간 등록 할인 ('+(monthRate*100)+'% 예시)</td><td>-'+won(monthDiscount)+'</td></tr>';
+  if(siblingDiscount>0)html+='<tr><td>형제·자매 할인 ('+(siblingRate*100)+'% 예시)</td><td>-'+won(siblingDiscount)+'</td></tr>';
+  extras.forEach(function(e){html+='<tr><td>'+esc(e[0])+' (월 '+won(e[1])+' × '+months+'개월)</td><td>'+won(e[1]*months)+'</td></tr>';});
+  html+='</table>';
+  html+='<p style="margin-top:16px">'+months+'개월 예상 합계<br><span class="total">'+won(total)+'</span> <span class="hint">(월 평균 약 '+won(monthlyAvg)+')</span></p>';
+  if(memo)html+='<p class="hint">메모: '+esc(memo)+'</p>';
+  document.getElementById("result").innerHTML=html;
+
+  lastQuote="[학원 수강료 상담 문의]\n"
+    +"학원명: "+academy+(student?" / 학생: "+student:"")+" / "+grade+"\n"
+    +"과정: "+selText("course")+"\n"
+    +"과목: "+selText("subjects")+(subjectNames?" ("+subjectNames+")":"")+" / "+selText("perWeek")+" / "+selText("months")+"\n"
+    +"추가 항목: "+(extras.length?extras.map(function(e){return e[0];}).join(", "):"없음")+"\n"
+    +months+"개월 예상 합계(예시 단가): "+won(total)+" (월 평균 약 "+won(monthlyAvg)+")\n"
+    +(memo?"메모: "+memo+"\n":"")
+    +"※ 단가는 예시이며 실제 수강료는 상담 후 확정됩니다.";
+  document.getElementById("quoteText").textContent=lastQuote;
+}
+function copyQuote(){
+  if(!lastQuote)calc();
+  var done=function(){alert("견적 문구가 복사되었습니다. 메일이나 메시지에 붙여넣어 상담을 요청해 주세요.");};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastQuote).then(done,function(){fallbackCopy();});}
+  else fallbackCopy();
+  function fallbackCopy(){
+    var ta=document.createElement("textarea");ta.value=lastQuote;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){alert("복사에 실패했습니다. 문구를 직접 선택해 복사해 주세요.");}
+    document.body.removeChild(ta);
+  }
+}
+["academy","student","subjectNames","memo"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+["grade","course","subjects","perWeek","months","sibling"].forEach(function(id){document.getElementById(id).addEventListener("change",calc);});
+["book","workbook","test","online"].forEach(function(id){document.getElementById(id).addEventListener("change",calc);});
+calc();
+</script>
+</body>
+</html>
