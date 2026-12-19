@@ -86,7 +86,22 @@
   footer p{margin:6px 0}
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;border-radius:10px;padding:11px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media (max-width:560px){.search{margin-left:0;max-width:none}.store{padding:26px 20px}}
+  /* ---------- 문의 접수폼 (#intake) ---------- */
+  .hub-intake{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .hub-intake>p{color:#333f4d;font-size:14.5px;margin:6px 0}
+  .hub-intake form{display:grid;gap:14px;margin-top:16px}
+  .hub-intake label{display:block;font-weight:700;margin-bottom:6px;font-size:14.5px}
+  .hub-intake input,.hub-intake textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  .hub-intake textarea{resize:vertical;min-height:96px}
+  .hub-intake input:focus,.hub-intake textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+  .hub-intake button[type="submit"]{justify-self:start;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .hub-intake button[type="submit"]:hover{background:var(--brand-dark)}
+  #hub-intake-error{color:#b42318;font-weight:600;margin:0}
+  #hub-intake-error:empty{display:none}
+  #hub-intake-preview{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;line-height:1.7;word-break:break-word}
+  #hub-intake-preview:empty{display:none}
+
+  @media (max-width:560px){.search{margin-left:0;max-width:none}.store{padding:26px 20px}.hub-intake{padding:20px 16px}}
 </style>
 
 <link rel="alternate" type="text/plain" href="https://onourown1-debug.github.io/seoulfood-sourcing-landing/llms.txt" title="LLMs.txt">
@@ -259,6 +274,7 @@
     <a href="#paid">유료 상품</a>
     <a href="#store">스마트스토어</a>
     <a href="#faq">자주 묻는 질문</a>
+    <a href="#intake">문의 접수</a>
     <a href="../">구매처 발굴 랜딩</a>
   </nav>
 
@@ -368,6 +384,41 @@
       <summary>유료 상품은 어디서 사나요?</summary>
       <p>위 유료 상품 카드의 버튼을 누르면 리틀리 페이지로 이동합니다. 상품별 상세와 가격은 해당 페이지의 최신 안내를 확인해 주세요.</p>
     </details>
+  </section>
+
+  <!-- 허브 접수폼: 업종·업무·예산·연락처 4항목, mailto 접수 (seoulfood-ai-lab 02-muse-execution/2026-12-19-hub-intake-form.html, b9ce1d3) -->
+  <section id="intake" class="hub-intake" aria-labelledby="hub-intake-title">
+    <h2 id="hub-intake-title">문의 접수</h2>
+    <p>아래 4항목을 입력하시면 메일 앱이 열리며, 작성하신 내용이 메일 본문에 담깁니다. 메일 앱에서 보내기를 눌러야 접수가 완료됩니다.</p>
+    <p>접수 내용은 검토 후 입력하신 연락처로 안내드립니다. 최종 작업 범위와 금액은 상담 후 확정되며, 검토 결과에 따라 진행이 어려울 수 있습니다.</p>
+
+    <form id="hub-intake-form">
+      <div>
+        <label for="hub-industry">업종</label>
+        <input id="hub-industry" name="industry" type="text" autocomplete="organization-title" placeholder="예: 학원, 카페, 제조" required maxlength="50">
+      </div>
+
+      <div>
+        <label for="hub-task">업무</label>
+        <textarea id="hub-task" name="task" rows="4" placeholder="필요하신 업무를 적어주세요 (최대 1,000자)" required maxlength="1000"></textarea>
+      </div>
+
+      <div>
+        <label for="hub-budget">예산</label>
+        <input id="hub-budget" name="budget" type="text" inputmode="text" placeholder="예: 월 30만 원 이내, 협의" required maxlength="50">
+      </div>
+
+      <div>
+        <label for="hub-contact">연락처</label>
+        <input id="hub-contact" name="contact" type="text" autocomplete="email" placeholder="답변받으실 이메일 또는 연락 방법" required maxlength="100">
+      </div>
+
+      <p>입력하신 내용은 문의 검토와 답변 목적으로만 사용합니다. 민감한 개인정보나 비밀번호는 적지 마세요.</p>
+      <button type="submit">메일로 접수하기</button>
+      <p>메일 앱이 열리지 않으면 아래에 표시되는 접수 내용을 직접 복사해 onourown12@naver.com으로 보내 주세요.</p>
+      <p id="hub-intake-error" role="alert" aria-live="polite"></p>
+      <p id="hub-intake-preview" aria-live="polite"></p>
+    </form>
   </section>
 
   <footer>
@@ -586,6 +637,85 @@ renderChips();
 renderFree();
 renderPaid();
 renderStore();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  // HTML 특수문자를 이스케이프해 화면 표시 시 태그로 해석되지 않게 합니다.
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  var form = document.getElementById("hub-intake-form");
+  if (!form) return;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    // maxlength를 우회한 입력도 같은 길이로 제한합니다.
+    var industry = document.getElementById("hub-industry").value.trim().slice(0, 50);
+    var task = document.getElementById("hub-task").value.trim().slice(0, 1000);
+    var budget = document.getElementById("hub-budget").value.trim().slice(0, 50);
+    var contact = document.getElementById("hub-contact").value.trim().slice(0, 100);
+
+    // trim() 후 4항목 중 빈 값이 있으면 접수하지 않고 오류를 표시합니다.
+    // (required만으로는 공백만 입력한 경우를 막지 못합니다.)
+    var missing = [];
+    if (!industry) missing.push("업종");
+    if (!task) missing.push("업무");
+    if (!budget) missing.push("예산");
+    if (!contact) missing.push("연락처");
+
+    var errorEl = document.getElementById("hub-intake-error");
+    var preview = document.getElementById("hub-intake-preview");
+    if (missing.length > 0) {
+      // 검증 실패 시 이전에 생성된 미리보기는 지웁니다. (우미 QA 권고 반영)
+      if (preview) preview.textContent = "";
+      if (errorEl) {
+        errorEl.textContent = missing.join(", ") + " 항목을 입력해 주세요. 모든 항목을 입력해야 접수할 수 있습니다.";
+      }
+      var firstMissingId = !industry ? "hub-industry"
+        : !task ? "hub-task"
+        : !budget ? "hub-budget"
+        : "hub-contact";
+      var firstMissingEl = document.getElementById(firstMissingId);
+      if (firstMissingEl) firstMissingEl.focus();
+      return;
+    }
+    if (errorEl) errorEl.textContent = "";
+
+    // 미리보기 영역에는 esc()를 적용한 값만 넣습니다.
+    if (preview) {
+      preview.innerHTML =
+        "업종: " + esc(industry) + "<br>" +
+        "업무: " + esc(task) + "<br>" +
+        "예산: " + esc(budget) + "<br>" +
+        "연락처: " + esc(contact);
+    }
+
+    var subject = "[허브 접수] " + industry;
+    var body = [
+      "업종: " + industry,
+      "업무: " + task,
+      "예산: " + budget,
+      "연락처: " + contact
+    ].join("\n");
+
+    var href =
+      "mailto:onourown12@naver.com" +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    window.location.href = href;
+  });
+})();
 </script>
 </body>
 </html>
