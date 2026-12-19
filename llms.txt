@@ -6,7 +6,8 @@
 ## 주요 페이지
 
 - [구매처 발굴 대행 랜딩](https://onourown1-debug.github.io/seoulfood-sourcing-landing/): 식품 원료·부자재 공급업체 5곳 비교 보고서(시험가 99,000원)와 무료 1차 타당성 진단 안내
-- [무료 툴 허브](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/): 무료 계산·생성 도구 4종, B2B 자동견적 데모 6종, 유료 상품 안내
+- [무료 툴 허브](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/): 무료 계산·생성 도구 4종, B2B 자동견적 데모 6종, 업종별 자동견적 데모 3종·운영 제안서, 유료 상품 안내
+- [무료 툴 허브 문의 접수](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/#intake): 업종·업무·예산·연락처 4항목을 입력하면 메일 앱이 열려 onourown12@naver.com으로 접수(서버 전송 없음, 메일 앱에서 보내기를 눌러야 접수 완료)
 - [샘플 보고서 PDF](https://onourown1-debug.github.io/seoulfood-sourcing-landing/sample-supplier-report.pdf): 가상 의뢰 건으로 만든 비교 보고서 형식 예시
 
 ## 유료 서비스 (확정 사양)
@@ -21,7 +22,12 @@
 - 범위: 고객이 품목·규격·수량·배송 지역을 고르면 예상 견적을 계산하고 견적 내용을 복사할 수 있는 단일 웹페이지 제작
 - 제외: 서버·로그인, 결제 연동, 실시간 재고, ERP·API 연동, 개인정보 수집, 대형 SI·상주 개발
 - 데모 확인: [무료 툴 허브 — 자동견적 데모 6종](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/#demos) (예시 단가 기준)
-- 문의: onourown12@naver.com
+- 업종별 데모·운영 제안서(예시 단가·금액, 실제 견적·계약 조건 아님):
+  - [식품 도매 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/demo-wholesale-food.html)
+  - [포장재 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/demo-packaging.html)
+  - [인쇄·판촉 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/demo-printing.html)
+  - [제작 이후 유지보수·통합 운영 제안서](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/upsell-proposal.html): A안 유지관리 월 99,000원(부가세 별도), B안 통합 운영 월 980,000원(부가세 별도), 제작비 490,000원(부가세 별도) 이후 기준의 제안 예시
+- 문의: onourown12@naver.com · [무료 툴 허브 문의 접수 폼](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/#intake)
 
 ### 2. AI 쇼츠 채널 셋업·월 운영 대행
 
@@ -62,6 +68,12 @@
   - [반찬·OEM 납품 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-oem.html)
   - [인쇄·라벨 수량할인 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-print.html)
   - [학원 수강료·교재 조합 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-academy.html)
+- 업종별 자동견적 데모 3종 · 운영 제안서 (예시 단가·금액, 실제 견적·계약 조건 아님, 2026-12-19 공개):
+  - [식품 도매 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/demo-wholesale-food.html): 건어물 볶음용·양념 반찬류·냉동 수산 가공품 7규격, 박스 수량 표준 3단계 구간(10·50·100박스) 예시 단가, 배송 지역(제주·도서산간 추가비)·냉장·냉동 배송 옵션·부가세 10% 반영, 견적 내용 복사
+  - [포장재 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/demo-packaging.html): 택배 골판지 박스·OPP 접착봉투·에어캡 완충재 8규격, 묶음·롤 수량 표준 3단계 구간(10·50·100) 예시 단가, 부피 기준 예시 배송비, 로고 1도 인쇄 추가 옵션(예시 정액 30,000원)·부가세 10% 반영, 견적 내용 복사
+  - [인쇄·판촉 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/demo-printing.html): 명함·전단·스티커 9규격, 묶음(1묶음=100매) 표준 3단계 구간(10·50·100묶음) 예시 단가, 급행 제작 추가 옵션(상품 합계의 20% 가산 예시)·부가세 10% 반영, 견적 내용 복사
+  - [자동견적 이후 유지보수·통합 운영 제안서](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/upsell-proposal.html): 자동견적 웹페이지 제작(490,000원, 부가세 별도) 이후 두 운영안 비교 — A안 유지관리 월 99,000원(부가세 별도), B안 통합 운영 월 980,000원(부가세 별도), 기간별(1·3·6·12개월) 비용 계산, 제안 문구 생성·인쇄/PDF 저장. 모든 금액·횟수는 제안 예시이며 매출·문의 건수를 보장하지 않습니다.
+- 문의 접수 폼: https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/#intake — 업종·업무·예산·연락처 4항목을 입력하면 메일 앱이 열리며 onourown12@naver.com으로 접수됩니다. 서버로 전송되지 않고, 메일 앱에서 보내기를 눌러야 접수가 완료됩니다.
 
 ## 리틀리 공개 링크
 

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>○○식품 (예시 업체명) 도매식품 자동견적 (예시 단가 데모)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f4f6f8;color:#17202a}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 44px}
+header{background:#14532d;color:#fff;border-radius:16px;padding:22px}
+header h1{margin:0 0 6px;font-size:24px;line-height:1.3}
+header p{margin:0;opacity:.92;font-size:14px;line-height:1.55}
+.badge{display:inline-block;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;margin-bottom:10px}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:14px;padding:18px;margin-top:14px}
+.card h2{margin:0 0 6px;font-size:17px}
+label{display:block;font-size:13px;font-weight:700;color:#3d4b59;margin:14px 0 5px}
+input[type=text],input[type=number],select{width:100%;padding:11px;border:1px solid #cbd5dd;border-radius:9px;font-size:16px;background:#fff;color:#17202a}
+input[aria-invalid=true]{border-color:#b42318;outline:2px solid #fecdca}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:13px;color:#66788a;line-height:1.55;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border-bottom:1px solid #e6ebef;padding:9px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f7f9fb;color:#3d4b59}
+tr.applied td{background:#eaf4ff;font-weight:800;color:#0b4f7c}
+.row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:15px}
+.row.total{border-top:2px solid #14532d;margin-top:8px;padding-top:13px;font-size:20px;font-weight:800;color:#14532d}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#334e68;line-height:1.45;margin-top:14px}
+.check input{width:18px;height:18px;margin-top:1px;flex:0 0 auto}
+.btns{display:grid;grid-template-columns:1fr 110px;gap:10px;margin-top:16px}
+button{border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:#14532d;color:#fff}.ghost{background:#e8eef3;color:#234}
+#copyStatus,#errorBox{min-height:22px;margin:10px 2px 0;font-size:14px;font-weight:700;line-height:1.5}
+.ok{color:#137547}.fail{color:#b42318}
+#errorBox{color:#b42318}
+.cta{display:block;margin-top:10px;padding:13px;border-radius:10px;background:#2563eb;color:#fff;text-align:center;text-decoration:none;font-weight:800;font-size:15px;line-height:1.5}
+.cta:hover{background:#1d4ed8}
+.note{font-size:13px;color:#66788a;line-height:1.65}
+#preview{white-space:pre-wrap;background:#f7f9fb;border:1px solid #e1e8ee;border-radius:10px;padding:14px;font-size:14px;line-height:1.65;word-break:break-word}
+@media(max-width:560px){.grid{grid-template-columns:1fr}header h1{font-size:21px}.btns{grid-template-columns:1fr 96px}}
+</style>
+</head>
+<body>
+<script>
+/* ============================================================
+   ★ 실제 업체에 맞출 때는 아래 CONFIG의 업체명·품목·규격·예시 단가·
+     배송 조건만 교체하면 됩니다. (현재 값은 전부 데모용 예시입니다)
+   ============================================================ */
+const CONFIG = {
+  "company": "○○식품 (예시 업체명)",
+  "title": "도매식품 자동견적",
+  "subtitle": "품목·규격·박스 수량을 고르면 수량 구간별 예시 단가와 배송비를 자동으로 계산합니다. 냉장 배송이 필요한 품목은 아래 옵션을 선택해 주세요.",
+  "defaultQty": 10,
+  "regions": [
+    {
+      "name": "일반 지역",
+      "surcharge": 0
+    },
+    {
+      "name": "제주",
+      "surcharge": 3000
+    },
+    {
+      "name": "도서·산간",
+      "surcharge": 5000
+    }
+  ],
+  "option": {
+    "label": "냉장·냉동 배송으로 받기 (예시 추가비 4,000원)",
+    "shortLabel": "냉장·냉동 배송 추가비",
+    "type": "flat",
+    "value": 4000
+  },
+  "shipping": {
+    "baseFee": 3500,
+    "extraParcelFee": 2500,
+    "qtyPerParcel": 5,
+    "freeFrom": 300000,
+    "hint": "예시 배송비: 기본 3,500원, 5박스마다 추가 포장비 2,500원. 상품 합계 300,000원 이상이면 기본·추가 배송비 무료(지역 추가비 별도)."
+  },
+  "products": [
+    {
+      "name": "건어물 볶음용 (예시 품목)",
+      "unit": "박스",
+      "minQty": 10,
+      "step": 1,
+      "maxQty": 999,
+      "specs": [
+        {
+          "name": "1kg × 10팩 / 박스",
+          "tiers": [
+            {
+              "min": 10,
+              "price": 45000
+            },
+            {
+              "min": 50,
+              "price": 42000
+            },
+            {
+              "min": 100,
+              "price": 39500
+            }
+          ]
+        },
+        {
+          "name": "5kg 벌크 / 박스",
+          "tiers": [
+            {
+              "min": 10,
+              "price": 198000
+            },
+            {
+              "min": 50,
+              "price": 185000
+            },
+            {
+              "min": 100,
+              "price": 174000
+            }
+          ]
+        },
+        {
+          "name": "10kg 벌크 / 박스",
+          "tiers": [
+            {
+              "min": 10,
+              "price": 370000
+            },
+            {
+              "min": 50,
+              "price": 348000
+            },
+            {
+              "min": 100,
+              "price": 327000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "양념 반찬류 (예시 품목)",
+      "unit": "박스",
+      "minQty": 10,
+      "step": 1,
+      "maxQty": 999,
+      "specs": [
+        {
+          "name": "2kg × 6팩 / 박스",
+          "tiers": [
+            {
+              "min": 10,
+              "price": 33500
+            },
+            {
+              "min": 50,
+              "price": 31000
+            },
+            {
+              "min": 100,
+              "price": 29000
+            }
+          ]
+        },
+        {
+          "name": "5kg × 2팩 / 박스",
+          "tiers": [
+            {
+              "min": 10,
+              "price": 50500
+            },
+            {
+              "min": 50,
+              "price": 47000
+            },
+            {
+              "min": 100,
+              "price": 44000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "냉동 수산 가공품 (예시 품목)",
+      "unit": "박스",
+      "minQty": 10,
+      "step": 1,
+      "maxQty": 999,
+      "specs": [
+        {
+          "name": "1kg × 10팩 / 박스",
+          "tiers": [
+            {
+              "min": 10,
+              "price": 58500
+            },
+            {
+              "min": 50,
+              "price": 55000
+            },
+            {
+              "min": 100,
+              "price": 51500
+            }
+          ]
+        },
+        {
+          "name": "3kg × 4팩 / 박스",
+          "tiers": [
+            {
+              "min": 10,
+              "price": 68000
+            },
+            {
+              "min": 50,
+              "price": 64000
+            },
+            {
+              "min": 100,
+              "price": 60000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+</script>
+
+<div class="wrap">
+  <header>
+    <span class="badge">데모 · 예시 단가로 계산됩니다</span>
+    <h1 id="pageTitle"></h1>
+    <p id="subtitle"></p>
+  </header>
+
+  <section class="card">
+    <h2>1. 품목 · 규격 · 수량 선택</h2>
+    <div class="grid">
+      <div>
+        <label for="product">품목</label>
+        <select id="product"></select>
+      </div>
+      <div>
+        <label for="spec">규격</label>
+        <select id="spec"></select>
+      </div>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="qty" id="qtyLabel">수량</label>
+        <input id="qty" type="number" min="1" step="1" inputmode="numeric" value="10" aria-describedby="qtyHint errorBox">
+        <p class="hint" id="qtyHint"></p>
+      </div>
+      <div>
+        <label for="region">배송 지역</label>
+        <select id="region"></select>
+        <p class="hint" id="shipHint"></p>
+      </div>
+    </div>
+    <label class="check"><input id="option" type="checkbox"> <span id="optionLabel"></span></label>
+    <label class="check"><input id="vat" type="checkbox" checked> <span>부가세 10% 포함으로 계산</span></label>
+    <p id="errorBox" role="alert" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>2. 규격 · 수량 구간별 예시 단가표</h2>
+    <p class="note" style="margin:0">아래 금액은 <b>데모용 예시 단가</b>입니다. 실제 판매 단가가 아니며, 수량 할인 구간은 표준 3단계(10·50·100개)로 통일했으며, 구간이 올라가면 적용 단가가 자동으로 낮아집니다. 현재 선택에 적용된 구간은 파란색으로 표시됩니다.</p>
+    <div id="tierTable"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. 고객 정보 (선택)</h2>
+    <div class="grid">
+      <div>
+        <label for="customer">고객명 / 업체명</label>
+        <input id="customer" type="text" placeholder="예: 홍길동 / OO상사" maxlength="60" autocomplete="off">
+      </div>
+      <div>
+        <label for="memo">요청 메모</label>
+        <input id="memo" type="text" placeholder="예: 납기 확인 부탁드립니다" maxlength="120" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. 예상 견적 (예시 단가 기준)</h2>
+    <div id="summary"></div>
+    <div class="btns">
+      <button class="primary" id="copyBtn" type="button">견적 내용 복사하기</button>
+      <button class="ghost" id="resetBtn" type="button">초기화</button>
+    </div>
+    <a class="cta" href="mailto:onourown12@naver.com?subject=%5B%EB%AC%B8%EC%9D%98%5D%20%EB%8F%84%EB%A7%A4%EC%8B%9D%ED%92%88%20%EC%9E%90%EB%8F%99%EA%B2%AC%EC%A0%81%20%EB%8D%B0%EB%AA%A8">이 데모처럼 자동견적 페이지 문의하기 · onourown12@naver.com</a>
+    <p id="copyStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>복사 미리보기</h2>
+    <div id="preview"></div>
+    <p class="note">※ 표시된 단가·배송비는 모두 <b>예시 금액</b>입니다. 실제 견적은 품목 재고, 규격, 수량, 배송지, 제작·납품 조건을 확인한 뒤 상담으로 확정됩니다.</p>
+  </section>
+</div>
+
+<script>
+"use strict";
+/* XSS 방지: 사용자 입력·설정값을 innerHTML에 넣을 때는 반드시 esc()를 거칩니다. */
+function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function won(n){return Math.round(n).toLocaleString("ko-KR")+"원";}
+function num(n){return Number(n).toLocaleString("ko-KR");}
+function nonNeg(v){var n=Number(v);if(!isFinite(n)||n<0)return 0;return n;}
+function $(id){return document.getElementById(id);}
+
+var productEl=$("product"),specEl=$("spec"),qtyEl=$("qty"),regionEl=$("region");
+
+$("pageTitle").textContent=CONFIG.company+" · "+CONFIG.title;
+$("subtitle").textContent=CONFIG.subtitle;
+document.title=CONFIG.company+" "+CONFIG.title+" (예시 단가 데모)";
+$("optionLabel").textContent=CONFIG.option.label;
+$("shipHint").textContent=CONFIG.shipping.hint;
+
+CONFIG.products.forEach(function(p,i){
+  var o=document.createElement("option");o.value=String(i);o.textContent=p.name;productEl.appendChild(o);
+});
+CONFIG.regions.forEach(function(r,i){
+  var o=document.createElement("option");o.value=String(i);
+  o.textContent=r.name+(r.surcharge>0?" (+"+won(r.surcharge)+")":"");
+  regionEl.appendChild(o);
+});
+
+function curProduct(){return CONFIG.products[Number(productEl.value)||0];}
+function curSpec(){var p=curProduct();return p.specs[Number(specEl.value)||0];}
+
+function fillSpecs(){
+  var p=curProduct();specEl.innerHTML="";
+  p.specs.forEach(function(s,i){
+    var o=document.createElement("option");o.value=String(i);o.textContent=s.name;specEl.appendChild(o);
+  });
+  $("qtyLabel").textContent="수량 ("+p.unit+")";
+  qtyEl.min=String(p.minQty);qtyEl.step=String(p.step);qtyEl.max=String(p.maxQty);
+  $("qtyHint").textContent="최소 "+num(p.minQty)+p.unit+"부터, "+num(p.step)+p.unit+" 단위로 입력해 주세요. 수량 0과 소수(예: 1.5)는 입력할 수 없습니다. 최대 "+num(p.maxQty)+p.unit+".";
+}
+
+/* 수량 검증: 빈 값·0·음수·소수·지수표기·최소수량 미만·단위 불일치·최대 초과를 모두 차단 */
+function validateQty(raw,p){
+  var s=String(raw==null?"":raw).trim();
+  if(s==="")return{ok:false,msg:"수량을 입력해 주세요. 수량 0으로는 견적을 계산할 수 없습니다."};
+  if(/[.,]/.test(s))return{ok:false,msg:"소수 수량은 입력할 수 없습니다. 정수 수량만 입력해 주세요. (입력값: "+s+")"};
+  if(!/^[0-9]+$/.test(s))return{ok:false,msg:"수량은 0보다 큰 정수만 입력할 수 있습니다. 음수·문자·지수표기는 차단됩니다."};
+  var q=Number(s);
+  if(!Number.isInteger(q)||q<=0)return{ok:false,msg:"수량은 1 이상이어야 합니다. 수량 0은 차단됩니다."};
+  if(q<p.minQty)return{ok:false,msg:"이 품목의 최소 수량은 "+num(p.minQty)+p.unit+"입니다."};
+  if(q%p.step!==0)return{ok:false,msg:"수량은 "+num(p.step)+p.unit+" 단위로 입력해 주세요. (예: "+num(p.minQty)+", "+num(p.minQty+p.step)+")"};
+  if(q>p.maxQty)return{ok:false,msg:"온라인 데모 최대 수량은 "+num(p.maxQty)+p.unit+"입니다. 그 이상은 상담으로 문의해 주세요."};
+  return{ok:true,qty:q};
+}
+
+function appliedTier(spec,qty){
+  var best=null;
+  spec.tiers.forEach(function(t){if(qty>=t.min)best=t;});
+  return best;
+}
+
+function calc(){
+  var p=curProduct(),spec=curSpec(),region=CONFIG.regions[Number(regionEl.value)||0];
+  var v=validateQty(qtyEl.value,p);
+  if(!v.ok)return{ok:false,msg:v.msg,product:p,spec:spec,region:region};
+  var qty=v.qty,tier=appliedTier(spec,qty);
+  if(!tier)return{ok:false,msg:"해당 수량 구간의 단가가 없습니다. 수량을 확인해 주세요.",product:p,spec:spec,region:region};
+  var unitPrice=nonNeg(tier.price);
+  var subtotal=unitPrice*qty;
+  /* 배송비 자동 계산: 기본료 + 추가 포장 단위당 요금 + 지역 추가비.
+     무료배송 기준 이상이면 기본·추가 배송비만 면제되고 지역 추가비는 유지됩니다. */
+  var parcels=Math.ceil(qty/CONFIG.shipping.qtyPerParcel);
+  var baseShip=nonNeg(CONFIG.shipping.baseFee)+Math.max(0,parcels-1)*nonNeg(CONFIG.shipping.extraParcelFee);
+  var freeShip=CONFIG.shipping.freeFrom>0&&subtotal>=CONFIG.shipping.freeFrom;
+  var shipping=(freeShip?0:baseShip)+nonNeg(region.surcharge);
+  var optionOn=$("option").checked;
+  var optionFee=0;
+  if(optionOn){
+    optionFee=CONFIG.option.type==="percent"
+      ? Math.round(subtotal*nonNeg(CONFIG.option.value)/100)
+      : nonNeg(CONFIG.option.value);
+  }
+  var vatOn=$("vat").checked;
+  var vat=vatOn?Math.round((subtotal+shipping+optionFee)*0.10):0;
+  var total=subtotal+shipping+optionFee+vat;
+  return{ok:true,product:p,spec:spec,region:region,qty:qty,tier:tier,unitPrice:unitPrice,
+    subtotal:subtotal,parcels:parcels,baseShip:baseShip,freeShip:freeShip,shipping:shipping,
+    optionOn:optionOn,optionFee:optionFee,vatOn:vatOn,vat:vat,total:total};
+}
+
+function tierRange(spec,i){
+  var t=spec.tiers[i],next=spec.tiers[i+1];
+  return next?num(t.min)+" ~ "+num(next.min-1):num(t.min)+" 이상";
+}
+
+function renderTierTable(r){
+  var spec=curSpec(),p=curProduct();
+  var html="<table><thead><tr><th>수량 구간 ("+esc(p.unit)+")</th><th>예시 단가 (1"+esc(p.unit)+"당)</th></tr></thead><tbody>";
+  spec.tiers.forEach(function(t,i){
+    var applied=r.ok&&r.tier===t;
+    html+='<tr'+(applied?' class="applied"':"")+"><td>"+esc(tierRange(spec,i))+(applied?" ← 적용 중":"")+"</td><td>"+esc(won(nonNeg(t.price)))+"</td></tr>";
+  });
+  html+="</tbody></table>";
+  $("tierTable").innerHTML=html;
+}
+
+function quoteText(r){
+  var customer=$("customer").value.trim(),memo=$("memo").value.trim();
+  var out=["["+CONFIG.company+" 예상 견적 · 예시 단가 데모]"];
+  if(customer)out.push("고객: "+customer);
+  if(!r.ok){
+    out.push("품목: "+r.product.name+" / 규격: "+r.spec.name);
+    out.push("수량 오류: "+r.msg);
+    out.push("※ 수량을 올바르게 입력하면 예상 견적이 계산됩니다.");
+    return out.join("\n");
+  }
+  out.push("- 품목: "+r.product.name);
+  out.push("- 규격: "+r.spec.name);
+  out.push("- 수량: "+num(r.qty)+r.product.unit+" × 예시 단가 "+won(r.unitPrice)+" = "+won(r.subtotal));
+  out.push("- 배송 지역: "+r.region.name+" / 배송비: "+won(r.shipping)+(r.freeShip?" (무료배송 기준 적용"+(r.region.surcharge>0?", 지역 추가비만 부과":"")+")":""));
+  if(r.optionOn)out.push("- 추가 옵션: "+CONFIG.option.shortLabel+" "+won(r.optionFee));
+  out.push("- 부가세: "+(r.vatOn?won(r.vat):"미포함"));
+  out.push("예상 총액: "+won(r.total));
+  if(memo)out.push("요청 메모: "+memo);
+  out.push("※ 예시 단가·예시 배송비 기준 예상 금액이며, 실제 견적은 상담 후 확정됩니다.");
+  return out.join("\n");
+}
+
+function render(){
+  var r=calc();
+  qtyEl.setAttribute("aria-invalid",r.ok?"false":"true");
+  $("errorBox").textContent=r.ok?"":"⚠ "+r.msg;
+  $("copyBtn").disabled=!r.ok;
+  renderTierTable(r);
+  if(!r.ok){
+    $("summary").innerHTML='<div class="row"><span>예상 총액</span><b>계산 불가 — 수량을 확인해 주세요</b></div>';
+  }else{
+    var shipNote=r.freeShip
+      ? "무료배송 기준("+won(CONFIG.shipping.freeFrom)+" 이상) 적용"
+      : "기본 "+won(CONFIG.shipping.baseFee)+" + 포장 "+num(r.parcels)+"단위 기준";
+    if(r.region.surcharge>0)shipNote+=" · "+r.region.name+" 추가 "+won(r.region.surcharge);
+    $("summary").innerHTML=
+      '<div class="row"><span>'+esc(r.product.name)+" · "+esc(r.spec.name)+"<br><small>"+esc(num(r.qty)+r.product.unit+" × 예시 단가 "+won(r.unitPrice))+"</small></span><b>"+esc(won(r.subtotal))+"</b></div>"
+      +'<div class="row"><span>배송비<br><small>'+esc(shipNote)+"</small></span><b>"+esc(won(r.shipping))+"</b></div>"
+      +(r.optionOn?'<div class="row"><span>'+esc(CONFIG.option.shortLabel)+"</span><b>"+esc(won(r.optionFee))+"</b></div>":"")
+      +'<div class="row"><span>부가세</span><b>'+esc(r.vatOn?won(r.vat):"미포함")+"</b></div>"
+      +'<div class="row total"><span>예상 총액</span><span>'+esc(won(r.total))+"</span></div>";
+  }
+  /* 고객명·메모 등 사용자 입력은 esc()를 거쳐 표시합니다. */
+  $("preview").innerHTML=esc(quoteText(r));
+  return r;
+}
+
+async function copyText(text){
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return;}
+  var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.focus();ta.select();
+  var ok=false;try{ok=document.execCommand("copy");}finally{ta.remove();}
+  if(!ok)throw new Error("copy failed");
+}
+
+$("copyBtn").addEventListener("click",async function(){
+  var status=$("copyStatus"),r=render();
+  if(!r.ok){status.textContent="✕ 수량 오류를 먼저 수정해 주세요.";status.className="fail";return;}
+  try{await copyText(quoteText(r));status.textContent="✓ 복사됐습니다. 메신저나 메일에 붙여넣어 주세요.";status.className="ok";}
+  catch(e){status.textContent="✕ 복사에 실패했습니다. 미리보기 내용을 길게 눌러 직접 복사해 주세요.";status.className="fail";}
+});
+$("resetBtn").addEventListener("click",function(){
+  productEl.value="0";fillSpecs();specEl.value="0";regionEl.value="0";
+  qtyEl.value=String(CONFIG.defaultQty);
+  $("customer").value="";$("memo").value="";
+  $("option").checked=false;$("vat").checked=true;$("copyStatus").textContent="";
+  render();
+});
+productEl.addEventListener("change",function(){
+  fillSpecs();
+  /* 품목이 바뀌면 최소 수량·단위에 맞는 기본 수량으로 맞춥니다. */
+  var p=curProduct();
+  var v=validateQty(qtyEl.value,p);
+  if(!v.ok)qtyEl.value=String(Math.max(p.minQty,CONFIG.defaultQty-(CONFIG.defaultQty%p.step)));
+  render();
+});
+document.addEventListener("input",render);
+document.addEventListener("change",render);
+fillSpecs();
+render();
+</script>
+</body>
+</html>
