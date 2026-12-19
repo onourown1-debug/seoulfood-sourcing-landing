@@ -96,4 +96,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/seo-geo-before-after-sample.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/seo-geo-handover-sheet.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
 </urlset>

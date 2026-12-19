@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>검색·AI 노출 구조 진단 리포트 샘플</title>
+<meta name="description" content="루트·허브·데모 3페이지의 실제 변경 전후를 정리한 검색·AI 노출 구조 진단 리포트 샘플입니다.">
+<style>
+  :root{
+    --ink:#17202a; --muted:#5b6b7a; --line:#dfe6ec; --soft:#f6f8fa;
+    --brand:#2563eb; --brand-soft:#eef4ff; --good:#087f5b; --warn:#9a6700;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef2f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif}
+  .page{width:min(1120px,calc(100% - 32px));margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 48px rgba(23,32,42,.10);overflow:hidden}
+  header{padding:38px 42px 30px;background:linear-gradient(135deg,#102a56,#2563eb);color:#fff}
+  .eyebrow{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.82}
+  h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.03em}
+  .lead{max-width:820px;margin:16px 0 0;font-size:16px;line-height:1.7;color:#dbeafe}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .meta span{padding:8px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;font-weight:700}
+  main{padding:34px 42px 42px}
+  h2{margin:34px 0 14px;font-size:22px;letter-spacing:-.02em}
+  h2:first-child{margin-top:0}
+  p{line-height:1.7}
+  .notice{padding:16px 18px;border:1px solid #f2d492;border-radius:14px;background:#fff9e8;color:#5f4700}
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+  .stat strong{display:block;margin-bottom:6px;font-size:25px;letter-spacing:-.03em}
+  .stat span{font-size:13px;line-height:1.55;color:var(--muted)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+  table{width:100%;min-width:920px;border-collapse:collapse;font-size:14px}
+  th,td{padding:15px 16px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;line-height:1.65}
+  th{background:#f1f5f9;font-size:13px;color:#334155}
+  tr:last-child td{border-bottom:0}
+  td.page-name{width:18%;font-weight:800}
+  td.page-name a{color:var(--brand);text-decoration:none;word-break:break-all}
+  td.page-name a:hover{text-decoration:underline}
+  .badge{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:999px;background:#e6f4ef;color:var(--good);font-size:12px;font-weight:800}
+  .badge.check{background:#fff3d6;color:var(--warn)}
+  ul{margin:0;padding-left:19px;line-height:1.7}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}
+  .card h3{margin:0 0 12px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .worklog{padding:24px;border:1px solid #bfd3ff;border-radius:18px;background:var(--brand-soft)}
+  .worklog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  label{display:block;font-size:13px;font-weight:800;color:#334155}
+  input,textarea{width:100%;margin-top:7px;padding:12px 13px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+  textarea{min-height:82px;resize:vertical}
+  input:focus,textarea:focus{outline:3px solid rgba(37,99,235,.22);border-color:var(--brand)}
+  .wide{grid-column:span 2}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+  button,.cta{display:inline-block;padding:13px 18px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer}
+  button:hover,.cta:hover{background:#1d4ed8}
+  .ghost{background:#fff;color:var(--brand);border:1px solid #bfd3ff}
+  .ghost:hover{background:#f8fbff}
+  #workSummary{margin:16px 0 0;padding:15px 16px;border-radius:12px;background:#fff;white-space:pre-wrap;font-size:14px;line-height:1.7}
+  footer{padding:26px 42px;border-top:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:13px;line-height:1.7}
+  @media (max-width:860px){
+    .page{width:100%;margin:0;border:0;border-radius:0}
+    header,main,footer{padding-left:20px;padding-right:20px}
+    h1{font-size:28px}
+    .summary,.grid,.worklog-grid{grid-template-columns:1fr}
+    .wide{grid-column:auto}
+  }
+  @media print{
+    body{background:#fff}
+    .page{width:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+    header{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .actions{display:none}
+    main{padding-bottom:20px}
+  }
+</style>
+</head>
+<body>
+<article class="page">
+  <header>
+    <p class="eyebrow">SEO · GEO Structure Report</p>
+    <h1>검색·AI 노출 구조 진단 리포트 샘플</h1>
+    <p class="lead">실제로 운영 중인 루트·허브·데모 3페이지를 기준으로, 변경 전 상태와 적용 후 구조를 한 장에 정리했습니다. 성과 수치를 꾸미지 않고 확인 가능한 변경 사항과 남은 점검 항목만 기록합니다.</p>
+    <div class="meta" aria-label="리포트 기본 정보">
+      <span>대상 3페이지</span>
+      <span>기준일 2026-12-19</span>
+      <span>라이브 응답 확인</span>
+      <span>기준 커밋 9074ee0 · 배포 5153ebc</span>
+      <span>문의 onourown12@naver.com</span>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title">한눈에 보는 변경 결과</h2>
+      <div class="summary">
+        <div class="stat"><strong>3개</strong><span>루트·허브·식품 도매 데모를 같은 기준으로 점검</span></div>
+        <div class="stat"><strong>16개 URL</strong><span>업데이트된 sitemap.xml에 등록된 공개 주소</span></div>
+        <div class="stat"><strong>4항목</strong><span>허브 의뢰 접수의 업종·업무·예산·연락처 입력 구조</span></div>
+        <div class="stat"><strong>10·50·100</strong><span>데모에 통일한 표준 3단계 수량 할인 구간</span></div>
+      </div>
+      <p class="notice"><strong>단계 구분:</strong> 이 리포트의 상태는 <strong>배포 전 없음</strong>(공개 페이지·파일이 없던 항목), <strong>내부 초안 수정</strong>(공개 전 내부에서만 다듬은 항목), <strong>배포 후</strong>(라이브 공개 후 확인한 항목)로 구분해 읽어야 합니다. 아래 표의 “변경 전”은 배포 전 없음 또는 내부 초안 단계, “변경 후”는 배포 후(5153ebc) 상태입니다. 기준 커밋은 9074ee0, 배포 커밋은 5153ebc입니다. <strong>실제 공수 미측정:</strong> 이 샘플 작업의 실제 소요 시간은 측정·기록되지 않았으므로 공수 수치로 인용하지 않습니다.</p>
+      <p class="notice"><strong>해석 기준:</strong> 이 리포트는 페이지 구조와 기계 판독 가능성을 정리한 샘플입니다. 검색 순위와 AI 답변 노출 여부는 외부 서비스의 색인·평가·질의 맥락에 따라 달라질 수 있으며, 이 문서만으로 결과를 단정하지 않습니다.</p>
+    </section>
+
+    <section aria-labelledby="compare-title">
+      <h2 id="compare-title">페이지별 변경 전후</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">페이지</th>
+              <th scope="col">변경 전 (배포 전 없음 / 내부 초안 수정)</th>
+              <th scope="col">변경 후 (배포 후 · 5153ebc)</th>
+              <th scope="col">확인 근거·남은 점검</th>
+            </tr>
+          </thead>
+          <tbody id="reportRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="meaning-title">
+      <h2 id="meaning-title">구조 변경의 의미</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>사람이 읽는 동선</h3>
+          <p>루트에서는 구매처 조사 서비스와 가격·진행 순서를 확인하고, 허브에서는 무료 도구·데모·접수 항목을 한곳에서 비교할 수 있습니다. 데모에서는 예시 단가임을 먼저 밝힌 뒤 계산과 문의로 이어집니다.</p>
+        </div>
+        <div class="card">
+          <h3>기계가 읽는 구조</h3>
+          <p>sitemap.xml은 공개 URL 목록을 제공합니다. llms.txt는 핵심 서비스·무료 도구·데모·접수 경로를 텍스트로 요약하는 <strong>선택 안내 파일</strong>이며, 모든 검색·AI 서비스가 이를 읽거나 인용한다는 보장은 아닙니다(보장 아님). 페이지별 제목·설명·구조화 정보는 서비스명, 설명, 가격 같은 핵심 사실을 분리해 전달합니다.</p>
+        </div>
+        <div class="card">
+          <h3>신뢰를 해치지 않는 표기</h3>
+          <p>데모 단가는 예시 금액으로 표시하고 실제 견적은 상담 후 확정한다고 안내합니다. 접수 화면도 메일 발송이 완료되어야 접수가 끝난다는 점과 검토 후 안내 범위를 분리해 적습니다.</p>
+        </div>
+        <div class="card">
+          <h3>다음 측정 항목</h3>
+          <p>검색엔진 색인 여부, 대표 질의별 노출 페이지, AI 답변에서의 인용 여부, 허브 접수 클릭과 실제 문의 수를 날짜별로 기록해야 구조 변경 이후의 변화를 판단할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="worklog-title">
+      <h2 id="worklog-title">실제 작업 시간 기록</h2>
+      <div class="worklog">
+        <p>작업자가 실제 시작·종료 시각과 수행 범위를 남기는 칸입니다. 이 샘플 자체의 실제 공수는 미측정 상태이며, 아래 칸은 향후 작업에서 실측값을 남기기 위한 양식입니다. 입력값은 이 브라우저 화면 안에서만 계산되며 외부로 전송되지 않습니다.</p>
+        <div class="worklog-grid">
+          <label>작업자
+            <input id="worker" type="text" maxlength="50" placeholder="이름 또는 역할">
+          </label>
+          <label>시작 일시
+            <input id="startTime" type="datetime-local">
+          </label>
+          <label>종료 일시
+            <input id="endTime" type="datetime-local">
+          </label>
+          <label>휴식·대기 제외 시간(분)
+            <input id="breakMinutes" type="number" min="0" step="1" inputmode="numeric" pattern="[0-9]*" placeholder="0 (정수 분만)">
+          </label>
+          <label>검수자
+            <input id="reviewer" type="text" maxlength="50" placeholder="이름 또는 역할">
+          </label>
+          <label class="wide">실제 수행 범위
+            <textarea id="workScope" maxlength="1000" placeholder="예: 루트·허브·데모 제목과 설명 확인, sitemap·llms.txt 반영, 라이브 응답 점검"></textarea>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" id="makeSummary">작업 기록 요약 만들기</button>
+          <button type="button" class="ghost" id="copySummary">요약 복사하기</button>
+          <a class="cta" href="mailto:onourown12@naver.com?subject=%5B%EB%AC%B8%EC%9D%98%5D%20%EA%B2%80%EC%83%89%C2%B7AI%20%EB%85%B8%EC%B6%9C%20%EA%B5%AC%EC%A1%B0%20%EC%A7%84%EB%8B%A8">이 구조로 진단 문의하기 · onourown12@naver.com</a>
+        </div>
+        <div id="workSummary" aria-live="polite">작업 시간을 입력한 뒤 요약을 만들어 주세요.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    본 샘플은 실제 공개 페이지의 구조 변경을 설명하기 위한 자료입니다. 외부 검색·AI 서비스의 노출 결과는 각 서비스의 정책과 색인 상태에 따라 달라질 수 있습니다. 문의: <a href="mailto:onourown12@naver.com">onourown12@naver.com</a>
+  </footer>
+</article>
+
+<script>
+(function () {
+  "use strict";
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  var rows = [
+    {
+      name: "루트",
+      url: "https://onourown1-debug.github.io/seoulfood-sourcing-landing/",
+      before: [
+        "구매처 발굴 대행의 서비스 설명·가격·FAQ는 있었지만, 허브와 업종별 데모까지 이어지는 공개 URL 구조가 sitemap에 충분히 드러나지 않았습니다.",
+        "AI가 핵심 서비스와 접수 경로를 한 번에 파악할 텍스트 요약이 부족했습니다."
+      ],
+      after: [
+        "서비스명·설명·가격·문의 메일을 구조화된 정보로 분리해 전달합니다.",
+        "sitemap.xml과 llms.txt를 통해 루트, 허브, 무료 도구, 데모, 접수 경로를 함께 안내합니다."
+      ],
+      evidence: "라이브 페이지에서 서비스 설명, 99,000원 가격, FAQ, 문의 메일 확인. 검색엔진 색인과 AI 인용 여부는 별도 날짜 기록 필요.",
+      status: "구조 반영 확인",
+      check: false
+    },
+    {
+      name: "허브",
+      url: "https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/",
+      before: [
+        "무료 도구와 기존 자동견적 데모 중심이라 업종별 신규 데모와 운영 제안서가 한 화면에서 비교되지 않았습니다.",
+        "의뢰 접수에 필요한 정보와 제출 완료 조건을 더 분명히 나눌 필요가 있었습니다."
+      ],
+      after: [
+        "무료 도구 4종, 기존 데모 6종, 업종별 데모 3종, 유지관리·통합 운영 제안서를 구분해 배치했습니다.",
+        "업종·업무·예산·연락처 4항목 접수와 검토 안내, FAQ, 서비스 구조화 정보를 함께 제공합니다."
+      ],
+      evidence: "라이브 허브에서 신규 데모 3종, 제안서, FAQ, 4항목 접수 안내 확인. 실제 접수 클릭과 문의 전환은 후속 측정 필요.",
+      status: "구조 반영 확인",
+      check: false
+    },
+    {
+      name: "식품 도매 데모",
+      url: "https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/demo-wholesale-food.html",
+      before: [
+        "업종별 실제 품목·규격을 반영한 전용 데모가 없었고, 수량 할인 구간도 상품 표준과 맞출 필요가 있었습니다.",
+        "계산 결과에서 문의로 이어지는 명시적 CTA가 부족했습니다."
+      ],
+      after: [
+        "건어물·양념 반찬류·냉동 수산 가공품 7규격을 대상으로 수량 구간별 예시 단가와 배송 조건을 계산합니다.",
+        "할인 구간을 10·50·100 표준 3단계로 통일하고, 예시 단가 안내와 문의 메일 CTA를 배치했습니다."
+      ],
+      evidence: "라이브 데모에서 7규격, 표준 3단계, 예시 단가 문구, 문의 메일 확인. 모바일 실기기 조작과 복사 동작은 별도 검수 권장.",
+      status: "구조 반영 확인",
+      check: false
+    }
+  ];
+
+  function list(items) {
+    return "<ul>" + items.map(function (item) {
+      return "<li>" + esc(item) + "</li>";
+    }).join("") + "</ul>";
+  }
+
+  var tbody = document.getElementById("reportRows");
+  if (tbody) {
+    tbody.innerHTML = rows.map(function (row) {
+      return "<tr>" +
+        '<td class="page-name">' + esc(row.name) + "<br>" +
+          '<a href="' + esc(row.url) + '">' + esc(row.url) + "</a><br>" +
+          '<span class="badge' + (row.check ? " check" : "") + '">' + esc(row.status) + "</span></td>" +
+        "<td>" + list(row.before) + "</td>" +
+        "<td>" + list(row.after) + "</td>" +
+        "<td>" + esc(row.evidence) + "</td>" +
+      "</tr>";
+    }).join("");
+  }
+
+  function value(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+
+  function epochMinutes(value) {
+    if (!value) return null;
+    var ms = new Date(value).getTime();
+    if (!Number.isFinite(ms)) return null;
+    return Math.floor(ms / 60000);
+  }
+
+  function makeSummary() {
+    var worker = value("worker") || "미입력";
+    var startTime = value("startTime");
+    var endTime = value("endTime");
+    var breakRaw = value("breakMinutes");
+    var breakMinutes = breakRaw === "" ? 0 : Number(breakRaw);
+    var reviewer = value("reviewer") || "미입력";
+    var workScope = value("workScope") || "미입력";
+    var start = epochMinutes(startTime);
+    var end = epochMinutes(endTime);
+    var durationText = "계산 불가(시작·종료 시각 확인 필요)";
+
+    if (!Number.isInteger(breakMinutes) || breakMinutes < 0) {
+      durationText = "계산 불가(제외 시간은 0 이상의 정수 분만 입력)";
+    } else if (start !== null && end !== null) {
+      var elapsed = end - start;
+      var actual = elapsed - breakMinutes;
+      if (actual >= 0) {
+        durationText = Math.floor(actual / 60) + "시간 " + (actual % 60) + "분" +
+          " (전체 " + elapsed + "분, 제외 " + breakMinutes + "분)";
+      } else {
+        durationText = "계산 불가(제외 시간이 전체 시간보다 큼)";
+      }
+    }
+
+    return [
+      "[검색·AI 노출 구조 작업 기록]",
+      "작업자: " + worker,
+      "시작·종료: " + (startTime ? startTime.replace("T", " ") : "미입력") + " ~ " + (endTime ? endTime.replace("T", " ") : "미입력"),
+      "실제 작업 시간: " + durationText,
+      "검수자: " + reviewer,
+      "실제 수행 범위: " + workScope
+    ].join("\n");
+  }
+
+  var summary = document.getElementById("workSummary");
+  var makeButton = document.getElementById("makeSummary");
+  var copyButton = document.getElementById("copySummary");
+
+  if (makeButton && summary) {
+    makeButton.addEventListener("click", function () {
+      summary.innerHTML = esc(makeSummary());
+    });
+  }
+
+  if (copyButton && summary) {
+    copyButton.addEventListener("click", function () {
+      var text = makeSummary();
+      summary.innerHTML = esc(text);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          summary.innerHTML = esc(text + "\n\n복사 완료");
+        }).catch(function () {
+          summary.innerHTML = esc(text + "\n\n자동 복사에 실패했습니다. 위 내용을 직접 선택해 복사해 주세요.");
+        });
+      } else {
+        summary.innerHTML = esc(text + "\n\n자동 복사를 지원하지 않는 환경입니다. 위 내용을 직접 선택해 복사해 주세요.");
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
