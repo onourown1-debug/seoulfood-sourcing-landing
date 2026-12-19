@@ -1,0 +1,82 @@
+# 서울식품 — 구매처 발굴 대행 · 자동견적 웹페이지 · AI 쇼츠 대행 · 무료 툴 허브
+
+> 서울식품(경상북도 울진군)이 운영하는 공개 페이지 안내입니다. 식품 원료·부자재 구매처 발굴 대행, 고객용 조건별 자동견적 웹페이지 제작, AI 쇼츠 채널 셋업·월 운영 대행, 그리고 설치 없이 브라우저에서 쓰는 무료 도구를 제공합니다. 매출·조회수·검색 순위는 보장하지 않습니다.
+> 기준일: 2026-12-19 · 대표 문의 이메일: onourown12@naver.com
+
+## 주요 페이지
+
+- [구매처 발굴 대행 랜딩](https://onourown1-debug.github.io/seoulfood-sourcing-landing/): 식품 원료·부자재 공급업체 5곳 비교 보고서(시험가 99,000원)와 무료 1차 타당성 진단 안내
+- [무료 툴 허브](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/): 무료 계산·생성 도구 4종, B2B 자동견적 데모 6종, 유료 상품 안내
+- [샘플 보고서 PDF](https://onourown1-debug.github.io/seoulfood-sourcing-landing/sample-supplier-report.pdf): 가상 의뢰 건으로 만든 비교 보고서 형식 예시
+
+## 유료 서비스 (확정 사양)
+
+### 1. 고객용 조건별 자동견적 웹페이지 제작
+
+- 가격(원, KRW):
+  - 290,000원(기본): 단일 조건·소수 품목 자동견적
+  - 490,000원(주력): 최대 15품목, 3단계 수량 할인, 배송비·MOQ, 견적 복사, 수정 1회, 자료 확정 후 3~5영업일
+  - 790,000원(확장): 예외 조건·맞춤 UI 추가 구성
+- 상태: 크몽 상품 #947411 심사 대기 중(2026-12-19 기준). 심사 승인 전에는 크몽에서 결제할 수 없습니다.
+- 범위: 고객이 품목·규격·수량·배송 지역을 고르면 예상 견적을 계산하고 견적 내용을 복사할 수 있는 단일 웹페이지 제작
+- 제외: 서버·로그인, 결제 연동, 실시간 재고, ERP·API 연동, 개인정보 수집, 대형 SI·상주 개발
+- 데모 확인: [무료 툴 허브 — 자동견적 데모 6종](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/#demos) (예시 단가 기준)
+- 문의: onourown12@naver.com
+
+### 2. AI 쇼츠 채널 셋업·월 운영 대행
+
+- 가격(원, KRW):
+  - 490,000원: 채널 셋업 + 월 20편
+  - 690,000원: 채널 셋업 + 월 30편
+  - 990,000원: 채널 셋업 + 월 40편
+- 상태: 크몽 상품 #947573 심사 대기 중(2026-12-19 기준). 심사 승인 전에는 크몽에서 결제할 수 없습니다.
+- 내용: 채널 방향 설계, 채널 세팅, 소재·대본 기획, AI 영상 제작·자막, 업로드, 월간 리포트
+- 포트폴리오(실제 운영 중인 공개 채널):
+  - [@DuelSpot](https://www.youtube.com/@DuelSpot) — 샘플: https://youtube.com/shorts/bmcjnPJZMNU
+  - [건어물 반찬 연구소](https://www.youtube.com/channel/UCe6Ss3V-o0eIyyOsZXJ6nEg) — 샘플: https://youtube.com/shorts/KIDRz8MtJcQ
+- 미보장: 조회수·구독자 수·매출·유입 성과를 보장하지 않습니다.
+- 문의: onourown12@naver.com
+
+### 3. 구매처 발굴 대행 (B2B)
+
+- 가격: 시험가 99,000원 / 보고서 1건 (시장 검증 기간 가격)
+- 납기: 조건 확정 후 영업일 기준 48~72시간(2~3일)
+- 결과물: 구매 조건에 맞는 공급업체 5곳 비교표(단가·최소주문량(MOQ)·납기·인증·원산지·거래 조건·연락처·평가 점수·확인 방법), 가중치 100점 평가표, 업체별 상세 카드, 추천 선정안·확인 질문 리스트, PDF + 엑셀(xlsx)
+- 대상 품목: 건어물·수산물, 식품 원료, 포장재·부자재(지퍼백·라벨·박스·필름 등) 등 국내에서 거래되는 품목
+- 무료 1차 타당성 진단: 조사 가능 여부·예상 기간을 먼저 회신하며 진단 단계 비용은 없습니다. 조건에 동의한 뒤 진행과 결제를 안내합니다.
+- 제외: 수입 통관·검역·배송 대행, 샘플 수령·검수, 공장 현장 실사, 공급 계약 체결·결제·물류·보관 대행, 특정 업체를 정답으로 지정하는 컨설팅
+- 문의: onourown12@naver.com (랜딩 페이지의 무료 진단 양식은 서버로 전송되지 않고 메일 앱으로 전달됩니다)
+
+## 무료 웹 도구 (0원, 설치·회원가입 없음)
+
+- [무료 툴 허브](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/)
+  - [소상공인 리뷰 답글 생성기](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/2026-12-18-05-review-reply-generator.html): 업종·별점·리뷰 유형·말투를 고르면 복사해 쓸 수 있는 답글 초안 6개 생성. 0원
+  - [배달앱·스토어 실수령 마진 체크기](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/2026-12-18-14-margin-checker.html): 판매가·원가·수수료율·배달·포장 비용으로 건당 실수령액과 마진율 계산. 0원
+  - [식품 제조 유통기한·LOT 체크기](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/expiry-checker.html): 제조일과 유통기한 일수로 만료일·남은 기간 계산, 제품명·LOT 기록. 0원
+  - [급식·반찬 1인당 원가·발주량 계산기](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/meal-cost-calculator.html): 인원·1인 재료비·여유율·제공량으로 총 원가와 발주량 계산. 0원
+- B2B 자동견적 데모 6종 (예시 단가, 실제 견적 아님):
+  - [서울식품 B2B 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-seoulfood.html)
+  - [포장박스 도매 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-box.html)
+  - [식자재 납품 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-food.html)
+  - [반찬·OEM 납품 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-oem.html)
+  - [인쇄·라벨 수량할인 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-print.html)
+  - [학원 수강료·교재 조합 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-academy.html)
+
+## 리틀리 공개 링크
+
+- [리틀리 서울식품 페이지](https://litt.ly/onourown1_): 무료 도구 2종과 유료 디지털 상품 안내
+- [리뷰 답글 생성기 (0원)](https://litt.ly/onourown1_/sale/bougQX6)
+- [실수령 마진 체크기 (0원)](https://litt.ly/onourown1_/sale/uFSwYam)
+- 유료 디지털 상품(리틀리 페이지 기준): 제조원가 계산기 19,900원, 생산수익분석기 39,900원, 학원 템플릿팩 39,000원, 미용실 템플릿팩 39,000원, 카페 템플릿팩 39,000원, 설비점검 관리 29,900원. 가격·구성은 리틀리 페이지의 최신 안내를 기준으로 합니다.
+
+## 스마트스토어
+
+- [서울식품 스마트스토어](https://smartstore.naver.com/sfood2314): 식품 원료·반찬 재료 판매. 재고·가격·배송 조건은 스토어 페이지 기준입니다.
+
+## 제외 범위 및 미보장 사항
+
+- 매출·조회수·구독자·검색 순위·문의 건수를 보장하지 않습니다.
+- 대형 SI·상주 개발은 진행하지 않습니다.
+- 무료 툴과 계산 결과는 입력값 기준 참고용이며, 세무·회계·법률 자문이 아닙니다. 실제 정산·거래 조건은 해당 플랫폼과 거래처 안내를 확인해야 합니다.
+- 결제 전 15분 적합성 확인을 먼저 진행하며, 범위에 맞지 않으면 진행하지 않습니다.
+- 자동견적 데모와 샘플 보고서의 단가·업체명은 예시이며 실제 견적·거래 조건이 아닙니다.
