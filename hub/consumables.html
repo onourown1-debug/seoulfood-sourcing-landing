@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소모품·부자재 개당 단가 비교 도구 (가상 예시)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Malgun Gothic", sans-serif; margin: 0; padding: 16px; background: #f6f7f9; color: #1c1e21; line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 6px; word-break: keep-all; }
+  .notice { background: #fff7e0; border: 1px solid #e3c878; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; }
+  .card { background: #fff; border: 1px solid #dfe3e8; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  label { font-size: 12px; color: #555; display: block; }
+  input, select { width: 100%; padding: 8px; border: 1px solid #c9ced6; border-radius: 6px; font-size: 14px; margin-top: 2px; }
+  .result { margin-top: 10px; font-size: 14px; }
+  .unit { font-size: 18px; font-weight: 700; }
+  .rank { display: inline-block; background: #e8f3e8; border: 1px solid #9cc79c; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-left: 6px; }
+  .norank { display: inline-block; background: #f0f0f0; border: 1px solid #ccc; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-left: 6px; color: #666; }
+  .err { color: #b3261e; font-size: 13px; }
+  button { padding: 10px 16px; border-radius: 8px; border: 1px solid #1c1e21; background: #1c1e21; color: #fff; font-size: 14px; cursor: pointer; }
+  button.sub { background: #fff; color: #1c1e21; border-color: #c9ced6; padding: 6px 10px; font-size: 12px; }
+  .affiliate-slot { border: 1px dashed #b9c0ca; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #888; text-align: center; margin: 14px 0; }
+  .hint { font-size: 12px; color: #666; }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } body { padding: 10px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>소모품·부자재 개당 단가 비교 도구</h1>
+  <div class="notice"><strong>가상 예시 데이터입니다.</strong> 아래 품목·가격은 계산 방식 설명용 예시이며 실제 판매가·재고가 아닙니다. 구매 전 판매처에서 규격·호환성·최종 결제금액을 직접 확인하세요. 순위는 <strong>규격/호환성과 부가세 기준이 같은 항목끼리만</strong> 매깁니다.</div>
+
+  <div id="rows"></div>
+  <button type="button" id="addBtn">+ 비교 항목 추가</button>
+  <p class="hint">개당 단가 = (상품가 + 배송비) ÷ 수량. 배송포함 상품은 배송비를 0으로 두세요. 총지출도 함께 표시하니, 단가가 낮아도 총액이 예산을 넘는지 같이 보세요.</p>
+
+  <!-- 제휴 링크 슬롯: 정책·수익 실측 전 링크 삽입 금지. 빈 placeholder 유지. -->
+  <div class="affiliate-slot" id="affiliateSlot">제휴 링크 자리 (현재 비어 있음)</div>
+</main>
+<script>
+"use strict";
+var CATEGORIES = ["포장재 (진공포장지·택배박스·테이프)", "위생 소모품 (니트릴장갑·앞치마·헤어캡)", "라벨·출력 소모품 (감열 라벨지·스티커·토너)", "기타"];
+var VAT = ["부가세 포함", "부가세 별도"];
+// 가상 예시 (실제 판매가 아님)
+var presets = [
+  { cat: 0, name: "예시 A 진공포장지", spec: "20x30cm", qty: 100, price: 10000, ship: 4000, vat: 0 },
+  { cat: 0, name: "예시 B 진공포장지", spec: "20x30cm", qty: 100, price: 12500, ship: 0, vat: 0 },
+  { cat: 0, name: "예시 C 진공포장지", spec: "20x30cm", qty: 300, price: 30000, ship: 3000, vat: 0 },
+  { cat: 1, name: "예시 D 니트릴장갑", spec: "M사이즈", qty: 100, price: 8900, ship: 3000, vat: 0 },
+  { cat: 2, name: "예시 E 감열 라벨지", spec: "미확인", qty: 500, price: 15000, ship: 0, vat: 0 },
+  { cat: 2, name: "예시 F 감열 라벨지", spec: "40x30mm", qty: 500, price: 17000, ship: 2500, vat: 1 }
+];
+var rowsEl = document.getElementById("rows");
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function won(n) { return "₩" + Math.round(n).toLocaleString("ko-KR"); }
+function unitText(n) { return "₩" + (Math.round(n * 10) / 10).toLocaleString("ko-KR", { maximumFractionDigits: 1 }); }
+
+function makeRow(p) {
+  var card = document.createElement("div");
+  card.className = "card";
+  var catOpts = CATEGORIES.map(function (c, i) { return '<option value="' + i + '"' + (i === p.cat ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("");
+  var vatOpts = VAT.map(function (c, i) { return '<option value="' + i + '"' + (i === p.vat ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("");
+  card.innerHTML =
+    '<div class="grid">' +
+    '<label>분류<select class="f-cat">' + catOpts + "</select></label>" +
+    '<label>품목명<input class="f-name" value="' + esc(p.name) + '"></label>' +
+    '<label>규격·호환성 (예: 20x30cm, M사이즈, 프린터 모델)<input class="f-spec" value="' + esc(p.spec) + '" placeholder="모르면 미확인"></label>' +
+    '<label>부가세 기준<select class="f-vat">' + vatOpts + "</select></label>" +
+    '<label>수량 (개)<input class="f-qty" type="number" min="1" step="1" value="' + esc(p.qty) + '"></label>' +
+    '<label>상품가 (원)<input class="f-price" type="number" min="0" step="1" value="' + esc(p.price) + '"></label>' +
+    '<label>배송비 (원, 배송포함이면 0)<input class="f-ship" type="number" min="0" step="1" value="' + esc(p.ship) + '"></label>' +
+    '<label>&nbsp;<button type="button" class="sub f-del">이 항목 삭제</button></label>' +
+    "</div>" +
+    '<div class="result"></div>';
+  card.querySelector(".f-del").addEventListener("click", function () { card.remove(); recalc(); });
+  card.addEventListener("input", recalc);
+  card.addEventListener("change", recalc);
+  rowsEl.appendChild(card);
+  return card;
+}
+
+function readRow(card) {
+  var qtyRaw = card.querySelector(".f-qty").value.trim();
+  var priceRaw = card.querySelector(".f-price").value.trim();
+  var shipRaw = card.querySelector(".f-ship").value.trim();
+  var spec = card.querySelector(".f-spec").value.trim();
+  var vat = card.querySelector(".f-vat").value;
+  var qty = Number(qtyRaw), price = Number(priceRaw), ship = shipRaw === "" ? 0 : Number(shipRaw);
+  var err = "";
+  if (qtyRaw === "" || !isFinite(qty) || qty <= 0) err = "수량을 1개 이상 입력하세요. 빈 수량·0개는 계산하지 않습니다.";
+  else if (priceRaw === "" || !isFinite(price) || price < 0) err = "상품가를 0원 이상 입력하세요.";
+  else if (!isFinite(ship) || ship < 0) err = "배송비는 0원 이상 입력하세요. 배송포함이면 0으로 두세요.";
+  var total = err ? null : price + ship;
+  return { card: card, spec: spec, vat: vat, qty: qty, total: total, unit: err ? null : total / qty, err: err };
+}
+
+function recalc() {
+  var items = Array.prototype.map.call(rowsEl.children, readRow);
+  // 같은 규격(미확인 제외) + 같은 부가세 기준 그룹 안에서만 순위
+  var groups = {};
+  items.forEach(function (it) {
+    if (it.err || !it.spec || it.spec === "미확인") return;
+    var key = it.spec.replace(/\s+/g, "").toLowerCase() + "|" + it.vat;
+    (groups[key] = groups[key] || []).push(it);
+  });
+  Object.keys(groups).forEach(function (key) {
+    var g = groups[key].slice().sort(function (a, b) { return a.unit - b.unit; });
+    if (g.length < 2) return;
+    g.forEach(function (it, i) { it.rank = i + 1; it.groupSize = g.length; });
+  });
+  items.forEach(function (it) {
+    var box = it.card.querySelector(".result");
+    if (it.err) { box.innerHTML = '<span class="err">' + esc(it.err) + "</span>"; return; }
+    var badge = it.rank
+      ? '<span class="rank">같은 규격·세금 기준 ' + it.groupSize + "개 중 " + it.rank + "위</span>"
+      : '<span class="norank">순위 제외 (규격 미확인 또는 비교 대상 없음)</span>';
+    box.innerHTML = '개당 <span class="unit">' + unitText(it.unit) + "</span>" + badge +
+      "<br>총지출 " + won(it.total) + " (" + it.qty.toLocaleString("ko-KR") + "개, " + esc(VAT[Number(it.vat)]) + " 기준)";
+  });
+}
+
+presets.forEach(makeRow);
+document.getElementById("addBtn").addEventListener("click", function () {
+  makeRow({ cat: 0, name: "", spec: "", qty: "", price: "", ship: 0, vat: 0 });
+  recalc();
+});
+recalc();
+</script>
+</body>
+</html>
