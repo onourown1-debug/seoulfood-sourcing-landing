@@ -1,12 +1,12 @@
 # 서울식품 — 구매처 발굴 대행 · 자동견적 웹페이지 · AI 쇼츠 대행 · 무료 툴 허브
 
 > 서울식품(경상북도 울진군)이 운영하는 공개 페이지 안내입니다. 식품 원료·부자재 구매처 발굴 대행, 고객용 조건별 자동견적 웹페이지 제작, AI 쇼츠 채널 셋업·월 운영 대행, 그리고 설치 없이 브라우저에서 쓰는 무료 도구를 제공합니다. 매출·조회수·검색 순위는 보장하지 않습니다.
-> 기준일: 2026-12-19 · 대표 문의 이메일: onourown12@naver.com
+> 기준일: 2026-12-21 · 대표 문의 이메일: onourown12@naver.com
 
 ## 주요 페이지
 
 - [구매처 발굴 대행 랜딩](https://onourown1-debug.github.io/seoulfood-sourcing-landing/): 식품 원료·부자재 공급업체 5곳 비교 보고서(시험가 99,000원)와 무료 1차 타당성 진단 안내
-- [무료 툴 허브](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/): 무료 계산·생성 도구 4종, B2B 자동견적 데모 6종, 업종별 자동견적 데모 3종·운영 제안서, 유료 상품 안내
+- [무료 툴 허브](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/): 무료 도구 8종, B2B 자동견적 데모 6종, 업종별 자동견적 데모 3종·운영 제안서, 유료 상품 안내
 - [무료 툴 허브 문의 접수](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/#intake): 업종·업무·예산·연락처 4항목을 입력하면 메일 앱이 열려 onourown12@naver.com으로 접수(서버 전송 없음, 메일 앱에서 보내기를 눌러야 접수 완료)
 - [샘플 보고서 PDF](https://onourown1-debug.github.io/seoulfood-sourcing-landing/sample-supplier-report.pdf): 가상 의뢰 건으로 만든 비교 보고서 형식 예시
 
@@ -72,6 +72,10 @@
   - [배달앱·스토어 실수령 마진 체크기](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/2026-12-18-14-margin-checker.html): 판매가·원가·수수료율·배달·포장 비용으로 건당 실수령액과 마진율 계산. 0원
   - [식품 제조 유통기한·LOT 체크기](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/expiry-checker.html): 제조일과 유통기한 일수로 만료일·남은 기간 계산, 제품명·LOT 기록. 0원
   - [급식·반찬 1인당 원가·발주량 계산기](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/meal-cost-calculator.html): 인원·1인 재료비·여유율·제공량으로 총 원가와 발주량 계산. 0원
+  - [마진·손익분기 ROAS 계산기](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/margin-calc.html): 판매가·매입원가·판매수수료·배송비·광고비·부가세로 건당 실순이익·마진율·손익분기 ROAS 계산. 0원
+  - [부가세·프리랜서 원천세 3.3% 계산기](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/tax-calc.html): 부가세 10% 포함·별도 금액 분리와 양방향 계산, 프리랜서 원천세 3.3% 차감·실수령액 역산. 세무 자문 아님. 0원
+  - [식품 소비기한·표시사항 체크리스트](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/label-check.html): 소비기한·유통기한 남은 일수 확인, 식품 표시사항 필수 12항목 체크 완료율, 표시·광고 주의어 자가점검. 법적 판단 아님. 0원
+  - [상품피드 정제 전후 비교 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/feed-demo.html): 가상 상품 10건(원본 오류 5건)으로 지저분한 CSV를 정규화 JSON/CSV로 정리하는 전후 비교와 샘플 파일(raw-sample.csv·normalized.csv·normalized.json) 다운로드. AI 노출·매출 비보장. 0원
 - B2B 자동견적 데모 6종 (예시 단가, 실제 견적 아님):
   - [서울식품 B2B 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-seoulfood.html)
   - [포장박스 도매 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/quote-demo-box.html)
@@ -106,6 +110,7 @@
 - 매출·조회수·구독자·검색 순위·문의 건수를 보장하지 않습니다.
 - 대형 SI·상주 개발은 진행하지 않습니다.
 - 무료 툴과 계산 결과는 입력값 기준 참고용이며, 세무·회계·법률 자문이 아닙니다. 실제 정산·거래 조건은 해당 플랫폼과 거래처 안내를 확인해야 합니다.
+- 상품피드 정제 전후 비교 데모는 가상 예시 데이터 10건을 사용한 정리 방식 예시이며, AI 노출·검색 순위·매출을 보장하지 않습니다.
 - 결제 전 15분 적합성 확인을 먼저 진행하며, 범위에 맞지 않으면 진행하지 않습니다.
 - 자동견적 데모와 샘플 보고서의 단가·업체명은 예시이며 실제 견적·거래 조건이 아닙니다.
 - 검색·AI 노출 구조 진단은 페이지 구조를 정리하는 작업이며 검색 순위·노출 위치·AI 추천·인용·매출·문의 증가를 보장하지 않습니다.
