@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>무료 툴 허브 | 리뷰 답글 · 마진·ROAS · 부가세·원천세 · 소비기한</title>
-<meta name="description" content="소상공인과 식품 제조·급식 담당자를 위한 무료 도구 8종과 업종별 자동견적 데모 3종·운영 제안서를 한곳에 모았습니다. 설치 없이 브라우저에서 바로 사용하세요.">
+<title>무료 툴 허브 | P-13 도매 단가표 자동견적 데모 · 리뷰 답글 · 마진·ROAS · 부가세·원천세</title>
+<meta name="description" content="도매 단가표를 자동견적 웹페이지로 바꾸는 P-13 대표 데모(49만 원, 부가세 별도·최대 15품목·수정 1회·자료 확정 후 3~5영업일)와 소상공인·식품 담당자를 위한 무료 도구 8종, 업종별 자동견적 데모 3종·운영 제안서를 한곳에 모았습니다. 설치 없이 브라우저에서 바로 사용하세요.">
 <style>
   :root{
     --bg:#f6f7f9; --card:#ffffff; --ink:#17202b; --muted:#5b6774; --line:#e2e7ee;
@@ -101,6 +101,28 @@
   #hub-intake-preview{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;line-height:1.7;word-break:break-word}
   #hub-intake-preview:empty{display:none}
 
+  /* ---------- P-13 대표 데모 (1순위 CTA) ---------- */
+  .hero-terms{display:inline-block;margin:14px auto 0;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+  .hero-cta.first{margin-top:24px}
+  .hero-cta.second{margin-top:14px}
+  .feature-p13{display:grid;grid-template-columns:1fr minmax(220px,280px);gap:20px;align-items:center;background:var(--card);border:2px solid var(--brand);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-top:26px}
+  .feature-p13 .badge{align-self:flex-start;font-size:12px;font-weight:800;border-radius:6px;padding:3px 9px;background:var(--brand-soft);color:var(--brand-dark)}
+  .feature-p13 h2{margin:10px 0 6px;font-size:22px;line-height:1.35}
+  .feature-p13 p{margin:0;color:#333f4d;font-size:14.5px}
+  .feature-p13 .price{font-size:24px;font-weight:800;color:var(--brand-dark);margin:10px 0 2px}
+  .feature-p13 .price small{font-size:13px;color:var(--muted);font-weight:600}
+  .feature-p13 ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#333f4d}
+  .feature-p13 ul li{margin:3px 0}
+  .feature-p13 .actions{display:flex;flex-direction:column;gap:8px}
+  .feature-p13 .actions .btn{text-align:center}
+  /* ---------- #intake 보완 ---------- */
+  .intake-mail{background:var(--brand-soft);border:1px solid #b9dccb;border-radius:10px;padding:10px 14px;font-size:14.5px}
+  .intake-mail a{color:var(--brand-dark)}
+  #hub-intake-copy{justify-self:start;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:10px;padding:11px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  #hub-intake-copy:hover{background:var(--brand-soft)}
+  #hub-intake-copied{color:var(--brand-dark);font-weight:700;margin:0}
+  #hub-intake-copied:empty{display:none}
+  @media (max-width:680px){.feature-p13{grid-template-columns:1fr}}
   @media (max-width:560px){.search{margin-left:0;max-width:none}.store{padding:26px 20px}.hub-intake{padding:20px 16px}}
 </style>
 
@@ -259,8 +281,12 @@
   <h1>무료 툴 허브</h1>
   <p>리뷰 답글부터 실수령 마진, 마진·손익분기 ROAS, 부가세·원천세, 소비기한·표시사항, 상품피드 정제 데모까지.<br>
      매장과 식품 현장에서 자주 쓰는 무료 도구 8종을 한곳에 모았습니다.</p>
-  <div class="hero-cta">
-    <a class="btn btn-light" href="#free-tools">무료 툴 8종 보기</a>
+  <div class="hero-cta first">
+    <a class="btn btn-light" href="p13-demo.html">P-13 도매 단가표 자동견적 웹페이지 데모 보기</a>
+  </div>
+  <p class="hero-terms">49만 원(부가세 별도) · 최대 15품목 · 자료 확정 후 3~5영업일 · 수정 1회</p>
+  <div class="hero-cta second">
+    <a class="btn btn-ghost" href="#free-tools">무료 툴 8종 보기</a>
     <a class="btn btn-ghost" href="#demos">자동견적 데모 6종</a>
     <a class="btn btn-ghost" href="#industry-demos">업종별 데모 3종·제안서</a>
     <a class="btn btn-ghost" href="#paid">유료 상품 보기</a>
@@ -269,6 +295,7 @@
 
 <div class="wrap">
   <nav class="quick" aria-label="바로가기">
+    <a href="p13-demo.html">P-13 자동견적 데모</a>
     <a href="#free-tools">무료 툴</a>
     <a href="#demos">자동견적 데모</a>
     <a href="#industry-demos">업종별 데모·제안서</a>
@@ -279,6 +306,24 @@
     <a href="#intake">문의 접수</a>
     <a href="../">구매처 발굴 랜딩</a>
   </nav>
+
+  <section id="p13-demo" class="feature-p13" aria-labelledby="p13-demo-title">
+    <div>
+      <span class="badge">P-13 · 대표 서비스 · 49만 원</span>
+      <h2 id="p13-demo-title">도매 단가표를 자동견적 웹페이지로 — 대표 데모 보기</h2>
+      <p>엑셀 단가표를 품목·수량·배송비·부가세가 자동 계산되는 모바일 견적 페이지로 바꿉니다. 아래 데모에서 실제 계산 흐름과 견적 복사를 직접 눌러 확인하세요. 표시 단가는 가상 예시입니다.</p>
+      <p class="price">49만 원 <small>(부가세 별도)</small></p>
+      <ul>
+        <li>최대 15품목 · 3단계 수량 할인 · MOQ · 배송비 자동 계산 · 부가세 별도/포함 전환</li>
+        <li>견적 요약 복사 · 모바일 사용 · 수정 1회</li>
+        <li>자료 확정 후 3~5영업일 · 서버·결제·재고 연동은 제외</li>
+      </ul>
+    </div>
+    <div class="actions">
+      <a class="btn btn-brand" href="p13-demo.html">P-13 도매 단가표 자동견적 웹페이지 데모 보기</a>
+      <a class="btn btn-outline" href="#intake">단가표 1장으로 제작 가능 여부 문의</a>
+    </div>
+  </section>
 
   <section id="free-tools">
     <h2>무료 툴 8종</h2>
@@ -466,9 +511,11 @@
       </div>
 
       <p>입력하신 내용은 문의 검토와 답변 목적으로만 사용합니다. 민감한 개인정보나 비밀번호는 적지 마세요.</p>
-      <button type="submit">메일로 접수하기</button>
-      <p>메일 앱이 열리지 않으면 아래에 표시되는 접수 내용을 직접 복사해 onourown12@naver.com으로 보내 주세요.</p>
+      <button type="submit">메일 작성하기(보내기까지 완료해 주세요)</button>
+      <button type="button" id="hub-intake-copy">문의 내용 복사</button>
+      <p class="intake-mail">연락 이메일: <a href="mailto:onourown12@naver.com"><strong>onourown12@naver.com</strong></a><br>메일 앱이 열리지 않거나 버튼이 동작하지 않으면 ‘문의 내용 복사’를 누른 뒤 이 주소로 직접 보내 주세요. 메일 앱에서 <strong>보내기</strong>를 눌러야 접수가 완료됩니다.</p>
       <p id="hub-intake-error" role="alert" aria-live="polite"></p>
+      <p id="hub-intake-copied" role="status" aria-live="polite"></p>
       <p id="hub-intake-preview" aria-live="polite"></p>
     </form>
   </section>
@@ -747,66 +794,128 @@ renderStore();
 
   var form = document.getElementById("hub-intake-form");
   if (!form) return;
+  var errorEl = document.getElementById("hub-intake-error");
+  var copiedEl = document.getElementById("hub-intake-copied");
+  var preview = document.getElementById("hub-intake-preview");
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
+  function readFields() {
     // maxlength를 우회한 입력도 같은 길이로 제한합니다.
-    var industry = document.getElementById("hub-industry").value.trim().slice(0, 50);
-    var task = document.getElementById("hub-task").value.trim().slice(0, 1000);
-    var budget = document.getElementById("hub-budget").value.trim().slice(0, 50);
-    var contact = document.getElementById("hub-contact").value.trim().slice(0, 100);
+    return {
+      industry: document.getElementById("hub-industry").value.trim().slice(0, 50),
+      task: document.getElementById("hub-task").value.trim().slice(0, 1000),
+      budget: document.getElementById("hub-budget").value.trim().slice(0, 50),
+      contact: document.getElementById("hub-contact").value.trim().slice(0, 100)
+    };
+  }
 
-    // trim() 후 4항목 중 빈 값이 있으면 접수하지 않고 오류를 표시합니다.
-    // (required만으로는 공백만 입력한 경우를 막지 못합니다.)
+  // trim() 후 4항목 중 빈 값이 있으면 접수하지 않고 오류를 표시합니다.
+  // (required만으로는 공백만 입력한 경우를 막지 못합니다.)
+  function validate(v) {
     var missing = [];
-    if (!industry) missing.push("업종");
-    if (!task) missing.push("업무");
-    if (!budget) missing.push("예산");
-    if (!contact) missing.push("연락처");
-
-    var errorEl = document.getElementById("hub-intake-error");
-    var preview = document.getElementById("hub-intake-preview");
+    if (!v.industry) missing.push("업종");
+    if (!v.task) missing.push("업무");
+    if (!v.budget) missing.push("예산");
+    if (!v.contact) missing.push("연락처");
     if (missing.length > 0) {
       // 검증 실패 시 이전에 생성된 미리보기는 지웁니다. (우미 QA 권고 반영)
       if (preview) preview.textContent = "";
+      if (copiedEl) copiedEl.textContent = "";
       if (errorEl) {
         errorEl.textContent = missing.join(", ") + " 항목을 입력해 주세요. 모든 항목을 입력해야 접수할 수 있습니다.";
       }
-      var firstMissingId = !industry ? "hub-industry"
-        : !task ? "hub-task"
-        : !budget ? "hub-budget"
+      var firstMissingId = !v.industry ? "hub-industry"
+        : !v.task ? "hub-task"
+        : !v.budget ? "hub-budget"
         : "hub-contact";
       var firstMissingEl = document.getElementById(firstMissingId);
       if (firstMissingEl) firstMissingEl.focus();
-      return;
+      return false;
     }
     if (errorEl) errorEl.textContent = "";
+    return true;
+  }
 
+  function showPreview(v) {
     // 미리보기 영역에는 esc()를 적용한 값만 넣습니다.
     if (preview) {
       preview.innerHTML =
-        "업종: " + esc(industry) + "<br>" +
-        "업무: " + esc(task) + "<br>" +
-        "예산: " + esc(budget) + "<br>" +
-        "연락처: " + esc(contact);
+        "업종: " + esc(v.industry) + "<br>" +
+        "업무: " + esc(v.task) + "<br>" +
+        "예산: " + esc(v.budget) + "<br>" +
+        "연락처: " + esc(v.contact);
     }
+  }
 
-    var subject = "[허브 접수] " + industry;
-    var body = [
-      "업종: " + industry,
-      "업무: " + task,
-      "예산: " + budget,
-      "연락처: " + contact
+  function plainText(v) {
+    return [
+      "업종: " + v.industry,
+      "업무: " + v.task,
+      "예산: " + v.budget,
+      "연락처: " + v.contact,
+      "",
+      "위 내용으로 자동견적·업무 자동화 상담을 문의합니다. (서울식품 무료 툴 허브 #intake)"
     ].join("\n");
+  }
 
-    var href =
-      "mailto:onourown12@naver.com" +
+  function mailtoHref(v) {
+    var subject = "[허브 접수] " + v.industry;
+    var body = [
+      "업종: " + v.industry,
+      "업무: " + v.task,
+      "예산: " + v.budget,
+      "연락처: " + v.contact
+    ].join("\n");
+    return "mailto:onourown12@naver.com" +
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(body);
+  }
 
-    window.location.href = href;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var v = readFields();
+    if (!validate(v)) return;
+    if (copiedEl) copiedEl.textContent = "";
+    showPreview(v);
+    window.location.href = mailtoHref(v);
   });
+
+  var copyBtn = document.getElementById("hub-intake-copy");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var v = readFields();
+      if (!validate(v)) return;
+      showPreview(v);
+      var text = plainText(v);
+      function done(msg) {
+        if (copiedEl) copiedEl.textContent = msg;
+      }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) {
+          done("문의 내용이 복사되었습니다. onourown12@naver.com 으로 붙여넣어 보내 주세요. 메일을 보내야 접수가 완료됩니다.");
+        } else {
+          done("자동 복사가 되지 않았습니다. 아래 접수 내용을 길게 눌러 직접 복사한 뒤 onourown12@naver.com 으로 보내 주세요.");
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done("문의 내용이 복사되었습니다. onourown12@naver.com 으로 붙여넣어 보내 주세요. 메일을 보내야 접수가 완료됩니다.");
+        }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
 })();
 </script>
 </body>

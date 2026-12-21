@@ -7,6 +7,7 @@
 
 - [구매처 발굴 대행 랜딩](https://onourown1-debug.github.io/seoulfood-sourcing-landing/): 식품 원료·부자재 공급업체 5곳 비교 보고서(시험가 99,000원)와 무료 1차 타당성 진단 안내
 - [무료 툴 허브](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/): 무료 도구 8종, B2B 자동견적 데모 6종, 업종별 자동견적 데모 3종·운영 제안서, 유료 상품 안내
+- [P-13 도매 단가표 자동견적 웹페이지 대표 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/p13-demo.html): 가상 예시 단가 15품목·3단계 수량 할인(10/50/100 이상 3/7/12%)·MOQ·배송비(공급가 5만 원 이상 무료)·부가세 별도/포함 전환·견적 요약 복사, 상담 CTA #intake 연결. 제작 490,000원(부가세 별도)·최대 15품목·수정 1회·자료 확정 후 3~5영업일
 - [무료 툴 허브 문의 접수](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/#intake): 업종·업무·예산·연락처 4항목을 입력하면 메일 앱이 열려 onourown12@naver.com으로 접수(서버 전송 없음, 메일 앱에서 보내기를 눌러야 접수 완료)
 - [샘플 보고서 PDF](https://onourown1-debug.github.io/seoulfood-sourcing-landing/sample-supplier-report.pdf): 가상 의뢰 건으로 만든 비교 보고서 형식 예시
 
@@ -21,7 +22,7 @@
 - 상태: 크몽 상품 #947411 심사 대기 중(2026-12-19 기준). 심사 승인 전에는 크몽에서 결제할 수 없습니다.
 - 범위: 고객이 품목·규격·수량·배송 지역을 고르면 예상 견적을 계산하고 견적 내용을 복사할 수 있는 단일 웹페이지 제작
 - 제외: 서버·로그인, 결제 연동, 실시간 재고, ERP·API 연동, 개인정보 수집, 대형 SI·상주 개발
-- 데모 확인: [무료 툴 허브 — 자동견적 데모 6종](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/#demos) (예시 단가 기준)
+- 데모 확인: [P-13 도매 단가표 자동견적 대표 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/p13-demo.html) · [무료 툴 허브 — 자동견적 데모 6종](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/#demos) (예시 단가 기준)
 - 업종별 데모·운영 제안서(예시 단가·금액, 실제 견적·계약 조건 아님):
   - [식품 도매 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/demo-wholesale-food.html)
   - [포장재 자동견적 데모](https://onourown1-debug.github.io/seoulfood-sourcing-landing/hub/demo-packaging.html)

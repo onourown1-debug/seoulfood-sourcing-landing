@@ -126,7 +126,7 @@
 <script>
 "use strict";
 
-var WARN_WORDS = ["치료", "완치", "예방", "효능", "질병", "면역", "해독", "다이어트", "체중감량", "최고", "1위", "유일", "보장", "100%", "부작용 없", "무첨가"];
+var WARN_WORDS = ["치료", "완치", "예방", "효능", "질병", "면역", "해독", "다이어트", "체중감량", "체중 감량 보장", "최고", "1위", "유일", "보장", "100%", "부작용 없", "무첨가", "혈당을 낮춥", "혈당 낮추", "당뇨에 좋", "당뇨 개선", "의사 추천"];
 
 /* 순수 함수: YYYY-MM-DD → UTC 밀리초(유효하지 않으면 null) */
 function parseIsoDate(s) {
@@ -158,13 +158,21 @@ function checkExpiry(expiryStr, baseStr) {
   return { days: days, status: status };
 }
 
-/* 순수 함수: 광고 문구에서 주의어 목록 반환(중복 제거) */
+/* 순수 함수: 비교용 정규화 — 전각/반각 통일(NFKC), 공백·가운뎃점·구두점 제거, 소문자화 (24e854a 반영) */
+function normalizeWarnText(text) {
+  return (text == null ? "" : String(text)).normalize("NFKC").replace(/[\s·,._\-]/g, "").toLowerCase();
+}
+
+/* 순수 함수: 광고 문구에서 주의어 목록 반환(중복 제거). 띄어쓰기가 달라도 탐지한다. */
 function scanWords(text) {
   var t = (text == null ? "" : String(text)).trim();
   if (t === "") throw new Error("표시·광고 문구를 입력하세요.");
+  var norm = normalizeWarnText(t);
   var found = [];
+  var seen = [];
   for (var i = 0; i < WARN_WORDS.length; i++) {
-    if (t.indexOf(WARN_WORDS[i]) !== -1 && found.indexOf(WARN_WORDS[i]) === -1) found.push(WARN_WORDS[i]);
+    var key = normalizeWarnText(WARN_WORDS[i]);
+    if (key !== "" && norm.indexOf(key) !== -1 && seen.indexOf(key) === -1) { seen.push(key); found.push(WARN_WORDS[i]); }
   }
   return found;
 }
