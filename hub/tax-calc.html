@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>부가세·프리랜서 원천세 3.3% 계산기 (무료)</title>
+<meta name="description" content="부가세 10% 포함·별도 금액 분리와 양방향 계산, 프리랜서 원천세 3.3% 차감·실수령액 역산을 계산하는 무료 웹 계산기입니다. 입력값은 브라우저 안에서만 계산됩니다.">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; margin: 0; padding: 16px; background: #f6f7f9; color: #1c1e21; line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 6px; word-break: keep-all; }
+  .lead { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: #1c1e21; word-break: keep-all; }
+  .notice { background: #fff7e0; border: 1px solid #e3c878; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; color: #4a3a05; }
+  .card { background: #fff; border: 1px solid #dfe3e8; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  label { font-size: 12px; color: #555; display: block; margin-bottom: 10px; font-weight: 600; }
+  input, select { width: 100%; padding: 9px 8px; border: 1px solid #c9ced6; border-radius: 6px; font-size: 15px; margin-top: 3px; background: #fff; color: #1c1e21; }
+  button { padding: 10px 16px; border-radius: 8px; border: 1px solid #1c1e21; background: #1c1e21; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .hint { font-size: 12px; color: #666; margin: 8px 0 0; word-break: keep-all; }
+  .err { color: #b3261e; font-size: 13px; font-weight: 700; margin: 8px 0 0; }
+  .result-head { font-size: 14px; font-weight: 800; margin: 0 0 2px; color: #1c1e21; }
+  .result { margin: 8px 0 0; }
+  .result .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid #e6eaee; font-size: 14px; }
+  .result .row:last-child { border-bottom: 0; }
+  .result dt { color: #5b6b7a; }
+  .result dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .result .row.strong dd { font-size: 18px; font-weight: 800; color: #0f6b3f; }
+  .result .row.sub dt { padding-left: 12px; font-size: 12.5px; }
+  .result .empty { padding: 8px 0; font-size: 13.5px; color: #5b6b7a; }
+  .disclaimer { font-size: 12px; color: #666; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid #e6eaee; word-break: keep-all; }
+  .cta-wrap { text-align: center; margin: 18px 0 8px; }
+  .cta { display: inline-block; padding: 12px 22px; border-radius: 8px; background: #1c1e21; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; }
+  footer { font-size: 12px; color: #666; line-height: 1.6; margin-top: 12px; }
+  footer p { margin: 4px 0; }
+  footer a { color: #444; }
+  @media (max-width: 480px) { body { padding: 10px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>부가세·프리랜서 원천세 계산기</h1>
+  <p class="lead">부가세 10% 포함·별도 금액 분리와 프리랜서 원천세 3.3% 차감·실수령액 역산을 계산합니다.</p>
+  <div class="notice">참고용 계산 도구이며 세무 자문이 아닙니다. 입력값은 브라우저 안에서만 계산되고 전송·저장되지 않습니다.</div>
+
+  <div class="card" id="formCard">
+    <label>계산 기준
+      <select id="mode">
+        <option value="incl" selected>1. 부가세 포함 금액 → 공급가액·부가세 분리</option>
+        <option value="excl">2. 부가세 별도(공급가) → 부가세·합계 계산</option>
+        <option value="gross">3. 세전 금액 → 원천세 3.3% 차감·실수령액</option>
+        <option value="net">4. 실수령액 → 세전 금액·원천세 역산</option>
+      </select>
+    </label>
+    <label>금액 (원)
+      <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="110000">
+    </label>
+    <button type="button" id="calc">계산하기</button>
+  </div>
+
+  <div class="card">
+    <p class="result-head" id="resultHead">계산 결과</p>
+    <p class="err" id="err" role="alert" hidden></p>
+    <dl class="result" id="result" aria-live="polite">
+      <div class="empty">값을 입력하고 <strong>계산하기</strong>를 누르세요.</div>
+    </dl>
+    <p class="hint">부가세율 10%, 원천세 3.3%(소득세 3% + 지방소득세 0.3%) 기준이며 표시 금액은 원 단위 반올림입니다. 부가세 포함 금액의 공급가액은 합계 ÷ 1.1로, 실수령액의 세전 금액은 실수령액 ÷ 0.967로 계산합니다.</p>
+    <p class="disclaimer">세무 자문이 아닙니다. 실제 신고·원천징수 기준은 거래 성격과 세법에 따라 달라질 수 있으므로 세무사 등 전문가에게 확인하세요.</p>
+  </div>
+
+  <div class="cta-wrap">
+    <a class="cta" href="index.html#intake">자동견적·업무 자동화 상담하기 →</a>
+  </div>
+
+  <footer>
+    <p>이 계산기는 입력값을 기준으로 한 참고용 도구이며 실제 신고·정산 금액을 보장하지 않습니다.</p>
+    <p><a href="index.html">← 무료 툴 허브로</a></p>
+  </footer>
+</main>
+<script>
+"use strict";
+var MAX_AMOUNT = 1e12;
+var MODE_LABELS = {
+  incl: "부가세 포함 금액 → 공급가액·부가세 분리",
+  excl: "부가세 별도 금액 → 부가세·합계 계산",
+  gross: "세전 금액 → 원천세 3.3% 차감·실수령액",
+  net: "실수령액 → 세전 금액·원천세 역산"
+};
+
+function won(n) {
+  var r = Math.round(n);
+  if (r === 0) return "0원";
+  return (r < 0 ? "-" : "") + Math.abs(r).toLocaleString("ko-KR") + "원";
+}
+
+/* 순수 계산 함수: mode('incl'|'excl'|'gross'|'net'), amount(number) → {mode, rows:[{label, value, strong, sub}]} */
+function computeTax(mode, amount) {
+  if (typeof amount !== "number" || isNaN(amount) || !isFinite(amount)) throw new Error("금액은 숫자로 입력하세요.");
+  if (amount < 0) throw new Error("금액은 0원 이상이어야 합니다.");
+  if (amount > MAX_AMOUNT) throw new Error("금액은 1조 원 이하로 입력하세요.");
+  var rows;
+  if (mode === "incl") {
+    var supply = amount / 1.1;
+    var vat = amount - supply;
+    rows = [
+      { label: "공급가액", value: supply, strong: true },
+      { label: "부가세 (10%)", value: vat, strong: true },
+      { label: "합계 (입력값, 부가세 포함)", value: amount }
+    ];
+  } else if (mode === "excl") {
+    var vat2 = amount * 0.1;
+    rows = [
+      { label: "부가세 (10%)", value: vat2, strong: true },
+      { label: "합계 (부가세 포함)", value: amount + vat2, strong: true },
+      { label: "공급가액 (입력값)", value: amount }
+    ];
+  } else if (mode === "gross") {
+    var incomeTax = amount * 0.03;
+    var localTax = amount * 0.003;
+    var wh = amount * 0.033;
+    rows = [
+      { label: "실수령액", value: amount - wh, strong: true },
+      { label: "원천세 3.3%", value: wh, strong: true },
+      { label: "세전 금액 (입력값)", value: amount },
+      { label: "소득세 3%", value: incomeTax, sub: true },
+      { label: "지방소득세 0.3%", value: localTax, sub: true }
+    ];
+  } else if (mode === "net") {
+    var gross = amount / 0.967;
+    var wh2 = gross - amount;
+    rows = [
+      { label: "세전 금액", value: gross, strong: true },
+      { label: "원천세 3.3%", value: wh2, strong: true },
+      { label: "실수령액 (입력값)", value: amount },
+      { label: "소득세 3%", value: gross * 0.03, sub: true },
+      { label: "지방소득세 0.3%", value: gross * 0.003, sub: true }
+    ];
+  } else {
+    throw new Error("계산 기준을 선택하세요.");
+  }
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].value === Infinity || rows[i].value === -Infinity) throw new Error("입력값이 너무 커서 계산할 수 없습니다.");
+  }
+  return { mode: mode, rows: rows };
+}
+
+(function () {
+  if (typeof document === "undefined" || !document.getElementById) return;
+  var btn = document.getElementById("calc");
+  if (!btn) return;
+
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function readAmount() {
+    var raw = document.getElementById("amount").value.trim();
+    if (raw === "") throw new Error("금액을 입력하세요.");
+    var v = Number(raw);
+    if (isNaN(v) || !isFinite(v)) throw new Error("금액은 숫자로 입력하세요.");
+    if (v < 0) throw new Error("금액은 0원 이상이어야 합니다.");
+    if (v > MAX_AMOUNT) throw new Error("금액은 1조 원 이하로 입력하세요.");
+    return v;
+  }
+
+  function addRow(dl, r) {
+    var d = document.createElement("div");
+    d.className = "row" + (r.strong ? " strong" : "") + (r.sub ? " sub" : "");
+    var dt = document.createElement("dt");
+    dt.textContent = r.label;
+    var dd = document.createElement("dd");
+    dd.textContent = won(r.value);
+    d.appendChild(dt);
+    d.appendChild(dd);
+    dl.appendChild(d);
+  }
+
+  function showError(msg) {
+    clear(document.getElementById("result"));
+    document.getElementById("resultHead").textContent = "계산 결과";
+    var err = document.getElementById("err");
+    err.textContent = msg;
+    err.hidden = false;
+  }
+
+  function render(res) {
+    var err = document.getElementById("err");
+    err.hidden = true;
+    err.textContent = "";
+    document.getElementById("resultHead").textContent = MODE_LABELS[res.mode] || "계산 결과";
+    var dl = document.getElementById("result");
+    clear(dl);
+    for (var i = 0; i < res.rows.length; i++) addRow(dl, res.rows[i]);
+  }
+
+  function run() {
+    try {
+      render(computeTax(document.getElementById("mode").value, readAmount()));
+    } catch (e) {
+      showError(e && e.message ? e.message : "계산 중 오류가 발생했습니다.");
+    }
+  }
+
+  btn.addEventListener("click", run);
+  document.getElementById("formCard").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") run();
+  });
+  document.getElementById("mode").addEventListener("change", run);
+})();
+</script>
+</body>
+</html>

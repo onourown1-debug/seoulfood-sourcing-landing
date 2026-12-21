@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>식품 소비기한·표시사항 체크리스트 (무료)</title>
+<meta name="description" content="식품 소비기한·유통기한 남은 일수 확인, 식품 표시사항 필수 항목 체크리스트 완료율, 표시·광고 주의어 자가점검을 제공하는 무료 도구입니다. 입력값은 브라우저 안에서만 처리됩니다.">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; margin: 0; padding: 16px; background: #f6f7f9; color: #1c1e21; line-height: 1.5; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 6px; word-break: keep-all; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  .lead { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: #1c1e21; word-break: keep-all; }
+  .notice { background: #fff7e0; border: 1px solid #e3c878; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; color: #4a3a05; }
+  .card { background: #fff; border: 1px solid #dfe3e8; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  label { font-size: 12px; color: #555; display: block; margin-bottom: 10px; font-weight: 600; }
+  input { width: 100%; padding: 9px 8px; border: 1px solid #c9ced6; border-radius: 6px; font-size: 15px; margin-top: 3px; background: #fff; color: #1c1e21; }
+  input[type=checkbox] { width: 18px; height: 18px; margin: 2px 0 0; padding: 0; flex: 0 0 auto; accent-color: #0f6b3f; }
+  button { padding: 10px 16px; border-radius: 8px; border: 1px solid #1c1e21; background: #1c1e21; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+  button.sub { background: #fff; color: #1c1e21; border-color: #c9ced6; font-weight: 600; padding: 8px 14px; font-size: 13px; }
+  .hint { font-size: 12px; color: #666; margin: 8px 0 0; word-break: keep-all; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .badge.good { background: #0f6b3f; color: #fff; }
+  .badge.bad { background: #b3261e; color: #fff; }
+  .badge.soon { background: #b26a00; color: #fff; }
+  .badge.none { background: #eef1f4; color: #39424c; border: 1px solid #c9ced6; }
+  .status-box { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #fafbfc; border: 1px solid #dfe3e8; }
+  .status-box.good { background: #e8f5ee; border-color: #9cc79c; }
+  .status-box.soon { background: #fff7e0; border-color: #e3c878; }
+  .status-box.bad { background: #fdecea; border-color: #f1b0aa; }
+  .status-box p { margin: 5px 0 0; font-size: 14px; font-weight: 700; word-break: keep-all; }
+  .status-box .detail { font-size: 12px; font-weight: 400; color: #5b6b7a; }
+  .progress-wrap { height: 10px; background: #eef1f4; border: 1px solid #dfe3e8; border-radius: 999px; overflow: hidden; }
+  .progress-bar { height: 100%; width: 0; background: #0f6b3f; transition: width .15s ease; }
+  .progress-text { font-size: 14px; font-weight: 800; margin: 6px 0 4px; }
+  .checklist { list-style: none; padding: 0; margin: 8px 0 10px; }
+  .checklist li { border-bottom: 1px solid #e6eaee; }
+  .checklist li:last-child { border-bottom: 0; }
+  .check-item { display: flex; gap: 9px; align-items: flex-start; padding: 9px 2px; font-size: 14px; color: #1c1e21; font-weight: 600; margin: 0; cursor: pointer; }
+  .check-item .check-text { display: flex; flex-direction: column; gap: 1px; }
+  .check-item .sub { font-size: 11.5px; color: #5b6b7a; font-weight: 400; word-break: keep-all; }
+  .check-item input:checked + .check-text strong { color: #0f6b3f; }
+  .result-note { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: #0f6b3f; word-break: keep-all; }
+  .cta-wrap { text-align: center; margin: 18px 0 8px; }
+  .cta { display: inline-block; padding: 12px 22px; border-radius: 8px; background: #1c1e21; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; }
+  footer { font-size: 12px; color: #666; line-height: 1.6; margin-top: 12px; }
+  footer p { margin: 4px 0; }
+  footer a { color: #444; }
+  @media (max-width: 480px) { body { padding: 10px; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>식품 소비기한·표시사항 체크리스트</h1>
+  <p class="lead">소비기한·유통기한 경과 여부를 확인하고, 식품 표시사항 필수 항목 체크 완료율과 표시·광고 주의어를 자가점검합니다.</p>
+  <div class="notice">참고용 자가점검 도구이며 법적 판단이 아닙니다. 입력값은 브라우저 안에서만 처리되고 전송·저장되지 않습니다.</div>
+
+  <section class="card">
+    <h2>1. 소비기한·유통기한 D-day</h2>
+    <div class="grid">
+      <label>소비기한 또는 유통기한
+        <input id="expiry" type="date">
+      </label>
+      <label>기준일 (비우면 오늘)
+        <input id="baseDate" type="date">
+      </label>
+    </div>
+    <button type="button" id="checkDate">기한 확인</button>
+    <div class="status-box" id="dateBox">
+      <span class="badge none" id="dateBadge" hidden></span>
+      <p id="dateText" aria-live="polite">날짜를 고르고 <strong>기한 확인</strong>을 누르세요.</p>
+      <p class="detail" id="dateDetail"></p>
+    </div>
+    <p class="hint">소비기한(또는 유통기한)과 기준일의 차이를 일 단위로 계산합니다. 경과·임박 표시는 참고용입니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. 식품 표시사항 체크리스트</h2>
+    <p class="hint" style="margin-top:0">확인한 항목을 체크하면 완료율이 표시됩니다. 체크하지 않은 항목은 아직 확인하지 않은 항목입니다.</p>
+    <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="progress-text" id="progressText" aria-live="polite">완료율 0% (0/12)</p>
+    <ul class="checklist" id="checklist">
+      <li><label class="check-item"><input type="checkbox" id="chk1"><span class="check-text"><strong>제품명</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk2"><span class="check-text"><strong>식품의 유형</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk3"><span class="check-text"><strong>원재료명 및 함량 (함량 순)</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk4"><span class="check-text"><strong>내용량 (g·mL 등)과 열량</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk5"><span class="check-text"><strong>소비기한 또는 품질유지기한</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk6"><span class="check-text"><strong>제조원·소분원 (명칭·소재지)</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk7"><span class="check-text"><strong>유통전문판매원 (해당하는 경우)</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk8"><span class="check-text"><strong>원산지 (원재료별)</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk9"><span class="check-text"><strong>알레르기 유발물질 표시</strong><span class="sub">알류·우유·메밀·땅콩·대두·밀·고등어·게·새우·돼지고기·복숭아·토마토·아황산류·호두·닭고기·쇠고기·오징어·조개류·잣</span></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk10"><span class="check-text"><strong>보관방법 및 주의사항</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk11"><span class="check-text"><strong>고객상담실 연락처·반품 및 교환 장소</strong></span></label></li>
+      <li><label class="check-item"><input type="checkbox" id="chk12"><span class="check-text"><strong>질병 예방·치료·최고·1위 등 과대광고 표현 없음</strong></span></label></li>
+    </ul>
+    <button type="button" class="sub" id="resetChecks">체크 초기화</button>
+    <p class="result-note" id="checkNote" aria-live="polite" hidden></p>
+  </section>
+
+  <section class="card" id="adCard">
+    <h2>3. 표시·광고 문구 주의어 자가점검</h2>
+    <label>표시·광고 문구
+      <input id="adText" type="text" value="맛있는 반찬" autocomplete="off" maxlength="200">
+    </label>
+    <button type="button" id="checkText">주의어 확인</button>
+    <div class="status-box" id="textBox">
+      <span class="badge none" id="textBadge" hidden></span>
+      <p id="textText" aria-live="polite">문구를 입력하고 <strong>주의어 확인</strong>을 누르세요.</p>
+    </div>
+    <p class="hint">질병 예방·치료 암시, 효능, 최고·1위·100% 같은 과장 표현을 자동으로 찾습니다. 단어가 없어도 문맥상 문제가 있을 수 있으니 참고용으로만 사용하세요.</p>
+  </section>
+
+  <div class="cta-wrap">
+    <a class="cta" href="index.html#intake">자동견적·업무 자동화 상담하기 →</a>
+  </div>
+
+  <footer>
+    <p>이 체크리스트는 참고용 자가점검 도구이며 법적 판단이 아닙니다. 최종 표기·광고는 식약처 「식품등의 표시기준」과 전문가 확인이 필요합니다.</p>
+    <p><a href="index.html">← 무료 툴 허브로</a></p>
+  </footer>
+</main>
+<script>
+"use strict";
+
+var WARN_WORDS = ["치료", "완치", "예방", "효능", "질병", "면역", "해독", "다이어트", "체중감량", "최고", "1위", "유일", "보장", "100%", "부작용 없", "무첨가"];
+
+/* 순수 함수: YYYY-MM-DD → UTC 밀리초(유효하지 않으면 null) */
+function parseIsoDate(s) {
+  if (typeof s !== "string") return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (y < 1900 || y > 2200) return null;
+  var ms = Date.UTC(y, mo - 1, d);
+  var dt = new Date(ms);
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return ms;
+}
+
+/* 순수 함수: 소비기한·기준일 → 남은 일수(days)와 상태(status: over|soon|ok) */
+function checkExpiry(expiryStr, baseStr) {
+  var ex = parseIsoDate(expiryStr);
+  if (ex === null) throw new Error("소비기한(또는 유통기한) 날짜를 YYYY-MM-DD 형식으로 선택하세요.");
+  var base;
+  if (baseStr === undefined || baseStr === null || String(baseStr).trim() === "") {
+    var now = new Date();
+    base = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  } else {
+    base = parseIsoDate(String(baseStr));
+    if (base === null) throw new Error("기준일 날짜를 YYYY-MM-DD 형식으로 선택하세요.");
+  }
+  var days = Math.round((ex - base) / 86400000);
+  var status = days < 0 ? "over" : days <= 3 ? "soon" : "ok";
+  return { days: days, status: status };
+}
+
+/* 순수 함수: 광고 문구에서 주의어 목록 반환(중복 제거) */
+function scanWords(text) {
+  var t = (text == null ? "" : String(text)).trim();
+  if (t === "") throw new Error("표시·광고 문구를 입력하세요.");
+  var found = [];
+  for (var i = 0; i < WARN_WORDS.length; i++) {
+    if (t.indexOf(WARN_WORDS[i]) !== -1 && found.indexOf(WARN_WORDS[i]) === -1) found.push(WARN_WORDS[i]);
+  }
+  return found;
+}
+
+/* 순수 함수: 완료율(%) */
+function completionRate(checkedCount, totalCount) {
+  if (!(totalCount > 0) || checkedCount < 0 || checkedCount > totalCount) return 0;
+  return Math.round((checkedCount / totalCount) * 100);
+}
+
+(function () {
+  if (typeof document === "undefined" || !document.getElementById) return;
+  var checkBtn = document.getElementById("checkDate");
+  if (!checkBtn) return;
+
+  function toIso(ms) {
+    var d = new Date(ms);
+    var y = d.getUTCFullYear();
+    var m = String(d.getUTCMonth() + 1);
+    var day = String(d.getUTCDate());
+    if (m.length < 2) m = "0" + m;
+    if (day.length < 2) day = "0" + day;
+    return y + "-" + m + "-" + day;
+  }
+  function todayUtcMs() {
+    var n = new Date();
+    return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  /* ---- 1. 소비기한 D-day ---- */
+  function runDate() {
+    var box = document.getElementById("dateBox");
+    var badge = document.getElementById("dateBadge");
+    var text = document.getElementById("dateText");
+    var detail = document.getElementById("dateDetail");
+    var exStr = document.getElementById("expiry").value;
+    var baseStr = document.getElementById("baseDate").value;
+    try {
+      var r = checkExpiry(exStr, baseStr);
+      var cls, btxt, msg;
+      if (r.days < 0) {
+        cls = "bad"; btxt = "경과";
+        msg = "소비기한이 " + Math.abs(r.days).toLocaleString("ko-KR") + "일 지났습니다.";
+      } else if (r.days === 0) {
+        cls = "soon"; btxt = "오늘까지";
+        msg = "소비기한 당일입니다. 오늘 안에 소비 여부를 확인하세요.";
+      } else if (r.days <= 3) {
+        cls = "soon"; btxt = "임박";
+        msg = "소비기한까지 " + r.days.toLocaleString("ko-KR") + "일 남았습니다.";
+      } else {
+        cls = "good"; btxt = "여유";
+        msg = "소비기한까지 " + r.days.toLocaleString("ko-KR") + "일 남았습니다.";
+      }
+      box.className = "status-box " + cls;
+      badge.hidden = false;
+      badge.className = "badge " + cls;
+      badge.textContent = btxt;
+      text.textContent = msg;
+      detail.textContent = "기준일 " + (baseStr || toIso(todayUtcMs())) + " · 소비기한 " + exStr;
+    } catch (e) {
+      box.className = "status-box";
+      badge.hidden = true;
+      text.textContent = e && e.message ? e.message : "날짜를 확인해 주세요.";
+      detail.textContent = "";
+    }
+  }
+
+  /* ---- 2. 표시사항 체크리스트 ---- */
+  var boxes = document.querySelectorAll("#checklist input[type=checkbox]");
+
+  function updateProgress() {
+    var total = boxes.length;
+    var done = 0;
+    for (var i = 0; i < total; i++) { if (boxes[i].checked) done++; }
+    var rate = completionRate(done, total);
+    document.getElementById("progressBar").style.width = rate + "%";
+    document.getElementById("progressText").textContent = "완료율 " + rate + "% (" + done + "/" + total + ")";
+    var note = document.getElementById("checkNote");
+    if (total > 0 && done === total) {
+      note.hidden = false;
+      note.textContent = "모든 확인 항목을 체크했습니다. 최종 표기·광고는 식약처 「식품등의 표시기준」과 전문가 확인이 필요합니다.";
+    } else {
+      note.hidden = true;
+      note.textContent = "";
+    }
+  }
+  for (var b = 0; b < boxes.length; b++) boxes[b].addEventListener("change", updateProgress);
+  document.getElementById("resetChecks").addEventListener("click", function () {
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+    updateProgress();
+  });
+
+  /* ---- 3. 광고 문구 주의어 ---- */
+  function runText() {
+    var box = document.getElementById("textBox");
+    var badge = document.getElementById("textBadge");
+    var text = document.getElementById("textText");
+    try {
+      var found = scanWords(document.getElementById("adText").value);
+      badge.hidden = false;
+      if (found.length > 0) {
+        box.className = "status-box bad";
+        badge.className = "badge bad";
+        badge.textContent = "주의어 " + found.length + "개";
+        text.textContent = "발견된 주의어: " + found.join(", ") + " — 표시·광고 규정 위반 소지가 있는 표현인지 문맥을 다시 확인하세요.";
+      } else {
+        box.className = "status-box good";
+        badge.className = "badge good";
+        badge.textContent = "발견 없음";
+        text.textContent = "자주 쓰는 주의어 " + WARN_WORDS.length + "개에서 발견되지 않았습니다. 주의어가 없어도 표시·광고 규정을 충족한다는 뜻은 아닙니다.";
+      }
+    } catch (e) {
+      box.className = "status-box";
+      badge.hidden = true;
+      text.textContent = e && e.message ? e.message : "문구를 확인해 주세요.";
+    }
+  }
+
+  /* 기본 날짜: 오늘 기준, 소비기한 기본값은 오늘 + 30일 */
+  var t = todayUtcMs();
+  document.getElementById("baseDate").value = toIso(t);
+  document.getElementById("expiry").value = toIso(t + 30 * 86400000);
+
+  checkBtn.addEventListener("click", runDate);
+  document.getElementById("checkText").addEventListener("click", runText);
+  document.getElementById("adCard").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") runText();
+  });
+
+  updateProgress();
+  runDate();
+  runText();
+})();
+</script>
+</body>
+</html>
