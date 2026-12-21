@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>무료 툴 허브 | P-13 도매 단가표 자동견적 데모 · 리뷰 답글 · 마진·ROAS · 부가세·원천세</title>
-<meta name="description" content="도매 단가표를 자동견적 웹페이지로 바꾸는 P-13 대표 데모(기본 29만·표준 49만·확장 79만 원, 부가세 별도·최대 15품목·수정 1회·자료 확정 후 3~5영업일)와 소상공인·식품 담당자를 위한 무료 도구 8종, 업종별 자동견적 데모 3종·운영 제안서를 한곳에 모았습니다. 설치 없이 브라우저에서 바로 사용하세요.">
+<meta name="description" content="도매 단가표를 자동견적 웹페이지로 바꾸는 P-13 대표 데모(기본 29만·표준 49만·확장 79만 원, 부가세 별도·최대 15품목·수정 2회·자료 확정 후 최대 14일·크몽 결제 시 세금계산서 발행 불가)와 소상공인·식품 담당자를 위한 무료 도구 8종, 업종별 자동견적 데모 3종·운영 제안서를 한곳에 모았습니다. 설치 없이 브라우저에서 바로 사용하세요.">
 <style>
   :root{
     --bg:#f6f7f9; --card:#ffffff; --ink:#17202b; --muted:#5b6774; --line:#e2e7ee;
@@ -57,7 +57,7 @@
   .card .who{font-size:13px;color:var(--muted);margin:0 0 8px}
   .card p.desc{margin:0 0 12px;font-size:14.5px;color:#333f4d}
   .card ul{margin:0 0 16px;padding-left:18px;font-size:14px;color:#333f4d}
-  .card ul li{margin:3px 0}
+  .card ul li{margin:3px 0;overflow-wrap:anywhere}
   .card .io{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 16px}
   .card .io b{color:var(--brand-dark)}
   .card .price{font-size:20px;font-weight:800;margin:0 0 12px}
@@ -114,7 +114,7 @@
   .feature-p13 .price{font-size:24px;font-weight:800;color:var(--brand-dark);margin:10px 0 2px}
   .feature-p13 .price small{font-size:13px;color:var(--muted);font-weight:600}
   .feature-p13 ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:#333f4d}
-  .feature-p13 ul li{margin:3px 0}
+  .feature-p13 ul li{margin:3px 0;overflow-wrap:anywhere}
   .feature-p13 .actions{display:flex;flex-direction:column;gap:8px}
   .feature-p13 .actions .btn{text-align:center}
   /* ---------- #intake 보완 ---------- */
@@ -138,7 +138,7 @@
       "@id": "https://onourown1-debug.github.io/seoulfood-sourcing-landing/#auto-quote-service",
       "name": "고객용 조건별 자동견적 웹페이지 제작 (P-13)",
       "serviceType": "자동견적 웹페이지 제작",
-      "description": "고객이 품목·규격·수량·배송 지역을 고르면 예상 견적을 계산하고 견적 내용을 복사할 수 있는 단일 웹페이지를 제작합니다. 기본형 290,000원, 표준형 490,000원, 확장형 790,000원(부가세 별도)이며, 표준형은 최대 15품목, 3단계 수량 할인, 배송비·MOQ, 견적 복사, 수정 1회, 자료 확정 후 3~5영업일입니다.",
+      "description": "고객이 품목·규격·수량·배송 지역을 고르면 예상 견적을 계산하고 견적 내용을 복사할 수 있는 단일 웹페이지를 제작합니다. 기본형 290,000원, 표준형 490,000원, 확장형 790,000원(부가세 별도)이며, 표준형은 최대 15품목, 3단계 수량 할인, 배송비·MOQ, 견적 복사, 수정 2회, 자료 확정 후 최대 14일입니다. 크몽 결제 시 세금계산서 발행 불가(이용 수수료 4.5% VAT 포함 별도)이며, 직접 계약 시 세금계산서 협의가 가능합니다.",
       "provider": {
         "@type": "Organization",
         "name": "서울식품",
@@ -165,7 +165,7 @@
           "priceCurrency": "KRW",
           "url": "https://kmong.com/gig/947411",
           "availability": "https://schema.org/InStock",
-          "description": "최대 15품목, 3단계 수량 할인, 배송비·MOQ, 견적 복사, 수정 1회, 자료 확정 후 3~5영업일"
+          "description": "최대 15품목, 3단계 수량 할인, 배송비·MOQ, 견적 복사, 수정 2회, 자료 확정 후 최대 14일"
         },
         {
           "@type": "Offer",
@@ -205,7 +205,7 @@
             "priceCurrency": "KRW",
             "url": "https://kmong.com/gig/947411",
             "availability": "https://schema.org/InStock",
-            "description": "290,000원(부가세 별도). 규격·수량 기준 단가와 배송비를 자동 계산하는 기본 자동견적 페이지. 최대 15품목, 수정 1회, 자료 확정 후 3~5영업일."
+            "description": "290,000원(부가세 별도). 규격·수량 기준 단가와 배송비를 자동 계산하는 기본 자동견적 페이지. 최대 15품목, 수정 2회, 자료 확정 후 최대 14일."
           },
           {
             "@type": "Offer",
@@ -214,7 +214,7 @@
             "priceCurrency": "KRW",
             "url": "https://kmong.com/gig/947411",
             "availability": "https://schema.org/InStock",
-            "description": "490,000원(부가세 별도). 최대 15품목, 3단계 수량 할인, 배송비·최소주문 규칙, 견적 복사 기능, 수정 1회, 납기 3~5영업일."
+            "description": "490,000원(부가세 별도). 최대 15품목, 3단계 수량 할인, 배송비·최소주문 규칙, 견적 복사 기능, 수정 2회, 납기 최대 14일(자료 확정 후)."
           },
           {
             "@type": "Offer",
@@ -332,7 +332,7 @@
           "name": "P-13 자동견적 웹페이지 제작 가격은 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "기본형 290,000원, 표준형 490,000원, 확장형 790,000원(부가세 별도)입니다. 표준형은 최대 15품목, 3단계 수량 할인, 배송비·최소주문 규칙, 견적 복사 기능, 수정 1회, 자료 확정 후 3~5영업일 기준입니다. 최종 범위와 금액은 상담 후 확정됩니다."
+            "text": "기본형 290,000원, 표준형 490,000원, 확장형 790,000원(부가세 별도)입니다. 표준형은 최대 15품목, 3단계 수량 할인, 배송비·최소주문 규칙, 견적 복사 기능, 수정 2회, 자료 확정 후 최대 14일 기준입니다. 크몽 결제 시 세금계산서 발행은 불가하며(이용 수수료 4.5% VAT 포함 별도), 직접 계약 시 세금계산서 협의가 가능합니다. 최종 범위와 금액은 상담 후 확정됩니다."
           }
         },
         {
@@ -340,7 +340,7 @@
           "name": "P-13 자동견적 웹페이지는 어떻게 주문하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "크몽 공식 상품(https://kmong.com/gig/947411)에서 카드결제·안전거래로 바로 주문할 수 있습니다. 결제 시 크몽 이용 수수료 4.5%(부가세 포함)가 추가됩니다. 범위를 먼저 확인하고 싶다면 아래 문의 접수에서 업종·업무·예산·연락처를 남겨 주세요."
+            "text": "크몽 공식 상품(https://kmong.com/gig/947411)에서 카드결제·안전거래로 바로 주문할 수 있습니다. 크몽 결제 시 이용 수수료 4.5%(VAT 포함)가 별도로 추가되고 세금계산서는 발행되지 않습니다. 세금계산서가 필요하면 아래 문의 접수로 직접 계약을 협의해 주세요. 범위를 먼저 확인하고 싶다면 아래 문의 접수에서 업종·업무·예산·연락처를 남겨 주세요."
           }
         }
       ]
@@ -359,7 +359,8 @@
   <div class="hero-cta first">
     <a class="btn btn-pay" href="https://kmong.com/gig/947411" target="_blank" rel="noopener noreferrer">크몽에서 바로 결제·주문 <span style="white-space:nowrap">(29만~79만 원)</span></a>
   </div>
-  <p class="hero-terms">기본 29만 · 표준 49만 · 확장 79만 원(부가세 별도) · 최대 15품목 · 수정 1회 · 자료 확정 후 <span style="white-space:nowrap">3~5영업일</span></p>
+  <p class="hero-terms">기본 29만 · 표준 49만 · 확장 79만 원(부가세 별도) · 최대 15품목 · 수정 2회 · 자료 확정 후 <span style="white-space:nowrap">최대 14일</span></p>
+  <p class="hero-terms">크몽 결제 시 세금계산서 발행 불가 · 이용 수수료 4.5%(VAT 포함) 별도</p>
   <div class="hero-cta second">
     <a class="btn btn-light" href="p13-demo.html">P-13 도매 단가표 자동견적 웹페이지 데모 보기</a>
     <a class="btn btn-ghost" href="#intake">직접 문의·견적 접수</a>
@@ -388,12 +389,13 @@
     <div>
       <span class="badge">P-13 · 대표 서비스 · 29만~79만 원</span>
       <h2 id="p13-demo-title">도매 단가표를 자동견적 웹페이지로 — 대표 데모 보기</h2>
-      <p>엑셀 단가표를 품목·수량·배송비·부가세가 자동 계산되는 모바일 견적 페이지로 바꿉니다. 아래 데모에서 실제 계산 흐름과 견적 복사를 직접 눌러 확인하세요. 표시 단가는 가상 예시입니다. 크몽 공식 상품에서 카드결제·안전거래로 바로 주문할 수 있습니다.</p>
+      <p>엑셀 단가표를 품목·수량·배송비·부가세가 자동 계산되는 모바일 견적 페이지로 바꿉니다. 아래 데모에서 실제 계산 흐름과 견적 복사를 직접 눌러 확인하세요. 표시 단가는 가상 예시입니다. 크몽 공식 상품에서 카드결제·안전거래로 바로 주문할 수 있습니다(크몽 결제 시 세금계산서 발행 불가, 직접 계약 시 협의 가능).</p>
       <p class="price">기본 29만 · 표준 49만 · 확장 79만 원 <small>(부가세 별도)</small></p>
       <ul>
         <li>최대 15품목 · 3단계 수량 할인 · MOQ · 배송비 자동 계산 · 부가세 별도/포함 전환</li>
-        <li>견적 요약 복사 · 모바일 사용 · 수정 1회</li>
-        <li>자료 확정 후 3~5영업일 · 서버·결제·재고 연동은 제외</li>
+        <li>견적 요약 복사 · 모바일 사용 · 수정 2회</li>
+        <li>자료 확정 후 최대 14일 · 서버·결제·재고 연동은 제외</li>
+        <li>크몽 결제 시 세금계산서 발행 불가 · 이용 수수료 4.5%(VAT 포함) 별도(직접 계약 시 세금계산서 협의 가능)</li>
       </ul>
     </div>
     <div class="actions">
@@ -561,11 +563,11 @@
     </details>
     <details>
       <summary>P-13 자동견적 웹페이지 제작 가격은 얼마인가요?</summary>
-      <p>기본형 290,000원, 표준형 490,000원, 확장형 790,000원(부가세 별도)입니다. 표준형은 최대 15품목, 3단계 수량 할인, 배송비·최소주문 규칙, 견적 복사 기능, 수정 1회, 자료 확정 후 3~5영업일 기준입니다. 최종 범위와 금액은 상담 후 확정됩니다.</p>
+      <p>기본형 290,000원, 표준형 490,000원, 확장형 790,000원(부가세 별도)입니다. 표준형은 최대 15품목, 3단계 수량 할인, 배송비·최소주문 규칙, 견적 복사 기능, 수정 2회, 자료 확정 후 최대 14일 기준입니다. 크몽 결제 시 세금계산서 발행은 불가하며(이용 수수료 4.5% VAT 포함 별도), 직접 계약 시 세금계산서 협의가 가능합니다. 최종 범위와 금액은 상담 후 확정됩니다.</p>
     </details>
     <details>
       <summary>P-13 자동견적 웹페이지는 어떻게 주문하나요?</summary>
-      <p>크몽 공식 상품(<a href="https://kmong.com/gig/947411" target="_blank" rel="noopener noreferrer">https://kmong.com/gig/947411</a>)에서 카드결제·안전거래로 바로 주문할 수 있습니다. 결제 시 크몽 이용 수수료 4.5%(부가세 포함)가 추가됩니다. 범위를 먼저 확인하고 싶다면 아래 문의 접수에서 업종·업무·예산·연락처를 남겨 주세요.</p>
+      <p>크몽 공식 상품(<a href="https://kmong.com/gig/947411" target="_blank" rel="noopener noreferrer">https://kmong.com/gig/947411</a>)에서 카드결제·안전거래로 바로 주문할 수 있습니다. 크몽 결제 시 이용 수수료 4.5%(VAT 포함)가 별도로 추가되고 세금계산서는 발행되지 않습니다. 세금계산서가 필요하면 아래 문의 접수로 직접 계약을 협의해 주세요. 범위를 먼저 확인하고 싶다면 아래 문의 접수에서 업종·업무·예산·연락처를 남겨 주세요.</p>
     </details>
   </section>
 
@@ -573,7 +575,7 @@
   <section id="intake" class="hub-intake" aria-labelledby="hub-intake-title">
     <h2 id="hub-intake-title">문의 접수</h2>
     <p>아래 4항목을 입력하시면 메일 앱이 열리며, 작성하신 내용이 메일 본문에 담깁니다. 메일 앱에서 보내기를 눌러야 접수가 완료됩니다.</p>
-    <p>접수 내용은 검토 후 입력하신 연락처로 안내드립니다. 최종 작업 범위와 금액은 상담 후 확정되며, 검토 결과에 따라 진행이 어려울 수 있습니다.</p>
+    <p>접수 내용은 검토 후 입력하신 연락처로 안내드립니다. 최종 작업 범위와 금액은 상담 후 확정되며, 검토 결과에 따라 진행이 어려울 수 있습니다. 크몽 결제 건은 세금계산서 발행이 불가하며, 세금계산서가 필요한 경우 문의 접수로 직접 계약을 협의해 주세요.</p>
 
     <form id="hub-intake-form">
       <div>
