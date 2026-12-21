@@ -1,13 +1,13 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P-13 도매 단가표 자동견적 웹페이지 데모 | 서울식품</title>
 <meta name="description" content="도매 단가표를 품목·수량·배송비·부가세가 자동 계산되는 자동견적 웹페이지로 바꾼 P-13 대표 데모입니다. 가상 예시 단가 15품목, 3단계 수량 할인, MOQ, 견적 복사. 제작 기본 29만·표준 49만·확장 79만 원(부가세 별도)·최대 15품목·수정 2회·자료 확정 후 최대 14일. 크몽 공식 상품에서 카드결제·안전거래 주문(크몽 결제 시 세금계산서 발행 불가·이용 수수료 4.5% VAT 포함 별도).">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
-<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.55;color:#17202a;background:#f7f8fa}main{max-width:720px;margin:auto;background:#fff;padding:22px;border-radius:16px}label{display:block;margin:12px 0;font-weight:600}input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #ccd;border-radius:10px;font-size:16px}button,.cta{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:#1455d9;color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none;margin-top:14px}.ghost{background:#eef4ff;color:#1455d9}.cta.pay{background:#c2410c;color:#fff;font-weight:800;font-size:17px}.cta.pay:hover{background:#9a3412}#out{background:#eef4ff;padding:16px;border-radius:12px;margin-top:16px;white-space:pre-line}.note{color:#555;font-size:14px}.row{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:end;border-bottom:1px solid #eee;padding:8px 0}.row small{color:#555;font-weight:400}</style></head><body><main><h1>P-13 자동견적 대표 데모</h1><p>가상 업체 예시 단가입니다. 실제 단가·배송 조건은 상담 후 확정합니다. 수량 구간 할인: 10개 이상 3%, 50개 이상 7%, 100개 이상 12% (품목별 수량 기준). 배송비 3,000원, 공급가액 50,000원 이상 무료.</p>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.55;color:#17202a;background:#f7f8fa}main{max-width:720px;margin:auto;background:#fff;padding:22px;border-radius:16px}label{display:block;margin:12px 0;font-weight:600}input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #ccd;border-radius:10px;font-size:16px}button,.cta{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:#1455d9;color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none;margin-top:14px}.ghost{background:#eef4ff;color:#1455d9}.cta.pay{background:#c2410c;color:#fff;font-weight:800;font-size:17px}.cta.pay:hover{background:#9a3412}#out{background:#eef4ff;padding:16px;border-radius:12px;margin-top:16px;white-space:pre-line}.note{color:#555;font-size:14px}#copybtn:disabled{opacity:.45;cursor:not-allowed}.row{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:end;border-bottom:1px solid #eee;padding:8px 0}.row small{color:#555;font-weight:400}</style></head><body><main><h1>P-13 자동견적 대표 데모</h1><p>가상 업체 예시 단가입니다. 실제 단가·배송 조건은 상담 후 확정합니다. 수량 구간 할인: 10개 이상 3%, 50개 이상 7%, 100개 이상 12% (품목별 수량 기준). 배송비 3,000원, 공급가액 50,000원 이상 무료.</p>
 <a class="cta pay" href="https://kmong.com/gig/947411" target="_blank" rel="noopener noreferrer">크몽에서 카드결제·안전거래 주문하기</a>
 <p class="note">크몽 공식 상품: 기본 29만·표준 49만·확장 79만 원(부가세 별도). 작업일 최대 14일(자료 확정 후)·수정 2회. 크몽 결제 시 세금계산서 발행 불가, 이용 수수료 4.5%(VAT 포함) 별도. 직접 계약 시 세금계산서 협의 가능.</p>
 <a class="cta ghost" href="index.html#intake">직접 문의하기 (메일 접수)</a>
 <label>부가세 표시<select id="vat"><option value="ex">부가세 별도</option><option value="in">부가세 포함</option></select></label><div id="items"></div>
 <button id="calc">견적 계산하기</button><div id="out" aria-live="polite">수량을 입력하세요. 0은 미선택입니다.</div>
-<label>복사용 견적 요약<textarea id="copy" rows="8" readonly></textarea></label><button id="copybtn" class="ghost">견적 복사하기</button>
+<label>복사용 견적 요약<textarea id="copy" rows="8" readonly></textarea></label><button id="copybtn" class="ghost" disabled>견적 복사하기</button>
 <p class="note">이 데모와 같은 자동견적 페이지 제작은 기본 290,000원·표준 490,000원·확장 790,000원(부가세 별도), 최대 15품목·수정 2회·자료 확정 후 최대 14일 기준입니다. 크몽 결제 시 세금계산서 발행 불가·이용 수수료 4.5%(VAT 포함) 별도(직접 계약 시 세금계산서 협의 가능).</p><a class="cta pay" href="https://kmong.com/gig/947411" target="_blank" rel="noopener noreferrer">크몽에서 카드결제·안전거래 주문하기</a><a class="cta ghost" href="index.html#intake">직접 문의하기 (메일 접수)</a><p class="note">입력값은 브라우저 안에서만 계산되며 전송·저장되지 않습니다.</p><p class="note"><a href="index.html">← 무료 툴 허브로</a></p></main><script>const ITEMS=[["삼방 진공봉투 25x35cm (100매)", 14730, 10], ["엠보싱 진공봉투 (60매)", 8390, 10], ["니트릴 장갑 100매", 8500, 20], ["PE 위생장갑 200매", 3400, 20], ["박스테이프 50m", 1800, 50], ["보냉팩 소형", 650, 50], ["아이스팩 500g", 900, 50], ["키친타올 150매", 3200, 20], ["진공 롤백 3m", 5900, 10], ["라벨지 100매", 4500, 10], ["지퍼백 대형 50매", 3800, 20], ["식용유 거름망", 2900, 10], ["반찬용기 500ml 50개", 6900, 10], ["종이박스 3호 20개", 9800, 10], ["완충재 에어캡 10m", 5400, 10]];
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const box=document.getElementById('items');
@@ -17,7 +17,14 @@ const s=document.createElement('small');s.textContent=' 단가 '+won(it[1])+' ·
 const inp=document.createElement('input');inp.type='number';inp.inputMode='numeric';inp.min='0';inp.step='1';inp.value='0';inp.id='q'+i;inp.setAttribute('aria-label',it[0]+' 수량');
 d.appendChild(l);d.appendChild(inp);box.appendChild(d);});
 const rate=q=>q>=100?0.12:q>=50?0.07:q>=10?0.03:0;
-document.getElementById('calc').onclick=()=>{const out=document.getElementById('out');try{
+const out=document.getElementById('out'),copyEl=document.getElementById('copy'),copyBtn=document.getElementById('copybtn'),vatEl=document.getElementById('vat');
+let quoted=null;
+const sig=()=>vatEl.value+'|'+ITEMS.map((it,i)=>document.getElementById('q'+i).value.trim()).join('|');
+const invalidate=(msg)=>{quoted=null;copyEl.value='';copyBtn.disabled=true;if(msg)out.textContent=msg;};
+const STALE='입력값이 변경되었습니다. 견적을 다시 계산하세요.';
+box.addEventListener('input',()=>invalidate(STALE));
+vatEl.addEventListener('change',()=>invalidate(STALE));
+document.getElementById('calc').onclick=()=>{try{
 let supply=0;const lines=[];
 ITEMS.forEach((it,i)=>{const raw=document.getElementById('q'+i).value.trim();const q=raw===''?0:Number(raw);
 if(!Number.isInteger(q)||q<0||q>1000000)throw new Error(it[0]+': 수량은 0 이상의 정수여야 합니다.');
@@ -25,12 +32,12 @@ if(q>0&&q<it[2])throw new Error(it[0]+': 최소주문수량(MOQ) '+it[2]+'개 �
 if(q>0){const unit=Math.round(it[1]*(1-rate(q)));const amt=unit*q;supply+=amt;
 lines.push(it[0]+' '+q+'개 × '+won(unit)+(rate(q)?' (할인 '+Math.round(rate(q)*100)+'%)':'')+' = '+won(amt));}});
 if(!lines.length)throw new Error('품목을 1개 이상 선택하세요.');
-const ship=supply>=50000?0:3000;const vatAmt=Math.round((supply+ship)*0.1);const incl=document.getElementById('vat').value==='in';
+const ship=supply>=50000?0:3000;const vatAmt=Math.round((supply+ship)*0.1);const incl=vatEl.value==='in';
 const total=incl?supply+ship+vatAmt:supply+ship;
 const summary='[자동견적 데모]\n'+lines.join('\n')+'\n공급가액 '+won(supply)+'\n배송비 '+won(ship)+(ship?'':' (무료배송)')+'\n부가세 '+(incl?won(vatAmt)+' 포함':'별도 (예상 '+won(vatAmt)+')')+'\n합계 '+won(total)+(incl?' (부가세 포함)':' (부가세 별도)')+'\n※ 예시 단가이며 실제 견적은 상담 후 확정합니다.';
-out.textContent=summary;document.getElementById('copy').value=summary;
-}catch(e){out.textContent=e.message;}};
-document.getElementById('copybtn').onclick=async()=>{const t=document.getElementById('copy');const out=document.getElementById('out');
-if(!t.value){out.textContent='먼저 견적을 계산하세요.';return;}
-try{await navigator.clipboard.writeText(t.value);out.textContent='견적이 복사됐습니다. 메신저·메일에 붙여넣으세요.';}
-catch(e){t.focus();t.select();out.textContent='복사 권한이 없어 전체 선택했습니다. 길게 눌러 복사하세요.';}};</script></body></html>
+out.textContent=summary;copyEl.value=summary;quoted={sig:sig(),text:summary};copyBtn.disabled=false;
+}catch(e){invalidate();out.textContent=e.message;}};
+copyBtn.onclick=async()=>{
+if(copyBtn.disabled||!quoted||quoted.sig!==sig()){invalidate(STALE);return;}
+try{await navigator.clipboard.writeText(quoted.text);out.textContent='견적이 복사됐습니다. 메신저·메일에 붙여넣으세요.';}
+catch(e){copyEl.focus();copyEl.select();out.textContent='복사 권한이 없어 전체 선택했습니다. 길게 눌러 복사하세요.';}};</script></body></html>
