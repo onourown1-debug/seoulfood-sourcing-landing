@@ -21,7 +21,7 @@ ITEMS.forEach((it,i)=>{const raw=document.getElementById('q'+i).value.trim();con
 if(!Number.isInteger(q)||q<0||q>1000000)throw new Error(it[0]+': 수량은 0 이상의 정수여야 합니다.');
 if(q>0&&q<it[2])throw new Error(it[0]+': 최소주문수량(MOQ) '+it[2]+'개 이상 입력하세요.');
 if(q>0){const unit=Math.round(it[1]*(1-rate(q)));const amt=unit*q;supply+=amt;
-lines.push(it[0]+' '+q+'개 × '+won(unit)+(rate(q)?' (할인 '+(rate(q)*100)+'%)':'')+' = '+won(amt));}});
+lines.push(it[0]+' '+q+'개 × '+won(unit)+(rate(q)?' (할인 '+Math.round(rate(q)*100)+'%)':'')+' = '+won(amt));}});
 if(!lines.length)throw new Error('품목을 1개 이상 선택하세요.');
 const ship=supply>=50000?0:3000;const vatAmt=Math.round((supply+ship)*0.1);const incl=document.getElementById('vat').value==='in';
 const total=incl?supply+ship+vatAmt:supply+ship;
