@@ -1,0 +1,127 @@
+{
+  "sample": true,
+  "disclaimer": "가상 예시 데이터 10건이며, AI 노출·매출을 보장하지 않는 데이터 정제 데모입니다.",
+  "generated": "2026-12-21",
+  "count": 10,
+  "required_fields": [
+    "product_id",
+    "sku",
+    "price",
+    "currency",
+    "stock",
+    "spec",
+    "url"
+  ],
+  "items": [
+    {
+      "product_id": "P001",
+      "name": "진공포장지 20x30cm (100매)",
+      "category": "포장재",
+      "sku": "SF-VAC-2030",
+      "price": 12900,
+      "currency": "KRW",
+      "stock": 150,
+      "spec": "20x30cm",
+      "url": "https://shop.example.com/items/vac-2030"
+    },
+    {
+      "product_id": "P002",
+      "name": "니트릴 장갑 M (100매)",
+      "category": "위생 소모품",
+      "sku": "SF-GLV-NM100",
+      "price": 14730,
+      "currency": "KRW",
+      "stock": 80,
+      "spec": "M (100매)",
+      "url": "https://shop.example.com/items/glv-nm100"
+    },
+    {
+      "product_id": "P003",
+      "name": "감열 라벨지 40x30mm (500매)",
+      "category": "라벨·출력 소모품",
+      "sku": "SF-LBL-4030",
+      "price": 15800,
+      "currency": "KRW",
+      "stock": 60,
+      "spec": "40x30mm",
+      "url": "https://shop.example.com/items/lbl-4030"
+    },
+    {
+      "product_id": "P004",
+      "name": "택배 외박스 5호 (20개 묶음)",
+      "category": "포장재",
+      "sku": "PENDING-P004",
+      "price": 24000,
+      "currency": "KRW",
+      "stock": 40,
+      "spec": "5호 (480x380x340mm)",
+      "url": "https://shop.example.com/items/box-5"
+    },
+    {
+      "product_id": "P005",
+      "name": "HDPE 위생 앞치마 (100매)",
+      "category": "위생 소모품",
+      "sku": "SF-APR-HD100",
+      "price": 18900,
+      "currency": "KRW",
+      "stock": 120,
+      "spec": "100매",
+      "url": "https://shop.example.com/items/apr-hd100"
+    },
+    {
+      "product_id": "P006",
+      "name": "OPP 접착테이프 48mm x 100m",
+      "category": "포장재",
+      "sku": "SF-TPE-OPP48",
+      "price": 4200,
+      "currency": "KRW",
+      "stock": 300,
+      "spec": "48mm x 100m",
+      "url": "https://shop.example.com/items/tpe-opp48"
+    },
+    {
+      "product_id": "P007",
+      "name": "헤어캡 21인치 (100매)",
+      "category": "위생 소모품",
+      "sku": "SF-CAP-21",
+      "price": 3900,
+      "currency": "KRW",
+      "stock": 200,
+      "spec": "21인치 (100매)",
+      "url": "https://shop.example.com/items/cap-21"
+    },
+    {
+      "product_id": "P008",
+      "name": "식품용 알코올 와이퍼 (100매)",
+      "category": "위생 소모품",
+      "sku": "SF-WIP-AL100",
+      "price": 9900,
+      "currency": "KRW",
+      "stock": 1,
+      "spec": "100매",
+      "url": "https://shop.example.com/items/wip-al100"
+    },
+    {
+      "product_id": "P009",
+      "name": "위생 비닐장갑 L (100매)",
+      "category": "위생 소모품",
+      "sku": "SF-VNL-L100",
+      "price": 3200,
+      "currency": "KRW",
+      "stock": 450,
+      "spec": "L (100매)",
+      "url": "https://shop.example.com/items/vnl-l100"
+    },
+    {
+      "product_id": "P010",
+      "name": "스테인리스 식품 트레이",
+      "category": "주방·식품 소모품",
+      "sku": "SF-TRY-2030",
+      "price": 37500,
+      "currency": "KRW",
+      "stock": 25,
+      "spec": "20x30cm",
+      "url": "https://shop.example.com/items/try-2030"
+    }
+  ]
+}

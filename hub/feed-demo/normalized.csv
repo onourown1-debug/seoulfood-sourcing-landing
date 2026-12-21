@@ -1,0 +1,11 @@
+product_id,name,category,sku,price,currency,stock,spec,url
+P001,진공포장지 20x30cm (100매),포장재,SF-VAC-2030,12900,KRW,150,20x30cm,https://shop.example.com/items/vac-2030
+P002,니트릴 장갑 M (100매),위생 소모품,SF-GLV-NM100,14730,KRW,80,M (100매),https://shop.example.com/items/glv-nm100
+P003,감열 라벨지 40x30mm (500매),라벨·출력 소모품,SF-LBL-4030,15800,KRW,60,40x30mm,https://shop.example.com/items/lbl-4030
+P004,택배 외박스 5호 (20개 묶음),포장재,PENDING-P004,24000,KRW,40,5호 (480x380x340mm),https://shop.example.com/items/box-5
+P005,HDPE 위생 앞치마 (100매),위생 소모품,SF-APR-HD100,18900,KRW,120,100매,https://shop.example.com/items/apr-hd100
+P006,OPP 접착테이프 48mm x 100m,포장재,SF-TPE-OPP48,4200,KRW,300,48mm x 100m,https://shop.example.com/items/tpe-opp48
+P007,헤어캡 21인치 (100매),위생 소모품,SF-CAP-21,3900,KRW,200,21인치 (100매),https://shop.example.com/items/cap-21
+P008,식품용 알코올 와이퍼 (100매),위생 소모품,SF-WIP-AL100,9900,KRW,1,100매,https://shop.example.com/items/wip-al100
+P009,위생 비닐장갑 L (100매),위생 소모품,SF-VNL-L100,3200,KRW,450,L (100매),https://shop.example.com/items/vnl-l100
+P010,스테인리스 식품 트레이,주방·식품 소모품,SF-TRY-2030,37500,KRW,25,20x30cm,https://shop.example.com/items/try-2030
